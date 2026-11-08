@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Aura Camera contributors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/pixel_surface"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="32dp">
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_sheet_handle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/pro_controls_title"
+                android:textColor="@color/pixel_text_primary"
+                android:textSize="24sp" />
+
+            <ImageButton
+                android:id="@+id/proCloseButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/camera_close"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/pixel_text_primary" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.Aura.SectionLabel"
+            android:text="@string/pro_exposure_section" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/pro_exposure_summary"
+            android:textColor="@color/pixel_text_secondary"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            style="@style/Widget.Aura.SettingsCard"
+            android:paddingHorizontal="12dp">
+
+            <dev.anish.auracamera.ui.views.HorizontalSlider
+                android:id="@+id/proExposureSlider"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                app:thumbColor="@android:color/white"
+                app:thumbTextColor="@color/pixel_on_pill"
+                app:thumbTextSize="11dp"
+                app:trackColor="#4DFFFFFF" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.Aura.SectionLabel"
+            android:text="@string/pro_white_balance_section" />
+
+        <LinearLayout
+            style="@style/Widget.Aura.SettingsCard"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="12dp">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/proWhiteBalanceChipGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWhiteBalanceAuto"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/white_balance_auto" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWhiteBalanceDaylight"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/white_balance_daylight" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWhiteBalanceCloudy"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/white_balance_cloudy" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWhiteBalanceIncandescent"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/white_balance_incandescent" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWhiteBalanceFluorescent"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/white_balance_fluorescent" />
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/pro_controls_note"
+            android:textColor="@color/pixel_text_tertiary"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/proResetButton"
+            style="@style/Widget.Aura.TonalButton"
+            android:layout_marginTop="20dp"
+            android:text="@string/pro_reset" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

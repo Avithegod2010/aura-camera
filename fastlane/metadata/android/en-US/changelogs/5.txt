@@ -1,0 +1,10 @@
+On-device verification fixes.
+
+- Fixed the Pixel look not running: the JPEG check compared CameraX's output-format constant with the image format.
+- Pixel look now captures to an app-private file, grades it, then publishes the finished JPEG to MediaStore. This avoids Samsung refusing to read the app's own fresh URI.
+- Pixel look now keys off the saved JPEG and the Ultra HDR preference; Ultra HDR is off by default.
+- Added the S26 logical zoom presets so the lens capsule shows 0.6x, 1x, 2x and 5x.
+- Fixed the 0.6x label and added a multiplication sign to every lens button.
+- Hid the zoom capsule in Scan mode.
+- Fixed the quick-settings QR icon and wrapped the effect chips into two rows.
+- Fixed missing settings icons and made the app name "Aura Camera" in all English locales.

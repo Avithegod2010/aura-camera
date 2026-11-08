@@ -1,0 +1,15 @@
+Aura Camera is a Pixel-inspired camera for Android, built on the open-source LineageOS Aperture camera stack.
+
+It pairs a full-bleed, dark Pixel-style interface with a broad set of camera controls: Photo, Video, Portrait, Night and Scan modes; CameraX vendor extensions for Auto, HDR, Night, Bokeh and Face Retouch; a logical zoom and lens capsule; RAW and Ultra HDR options where supported; video resolution, frame rate, stabilization and HDR controls; and advanced processing settings for sharpening, denoising, distortion and chromatic aberration.
+
+The quick settings sheet uses filled Material You cards for effects, aspect ratio, timer, grid, Pixel look, video quality, frame rate, dynamic range and microphone. The full settings screen has a flat Material You dark treatment with icons, a haptics toggle, Pixel look control and an About section.
+
+A Pro controls panel adds exposure compensation and white balance presets (Auto, Daylight, Cloudy, Incandescent, Fluorescent), applied to preview and capture through Camera2 interop.
+
+Aura Camera also adds a consistent haptic vocabulary: a crisp shutter confirmation, light ticks for mode and lens changes, and feedback for flash, settings, gallery, timer, Pro and zoom controls.
+
+The Pixel look is a still-image tone and colour grade with a filmic S-curve, lifted shadows, rolled-off highlights, warm midtones and a restrained saturation lift. It preserves EXIF and GPS metadata, normalises orientation and streams pixels row by row to keep memory use bounded.
+
+The project is under active development. Preview/video grading, full manual ISO/shutter Pro controls, additional shooting modes and F-Droid release packaging are planned.
+
+Aura Camera is free software under the Apache License 2.0. It contains no ads, no analytics and no internet permission.

@@ -1,0 +1,9 @@
+Pixel-style camera UI refresh, settings overhaul and Pro controls.
+
+- Full-bleed viewfinder with floating Pixel-style top controls, bottom scrim, zoom capsule and shutter dock.
+- Timer is now a first-class top-bar control; video recording gets a red top-center duration pill.
+- New horizontally scrollable mode carousel including Scan, with an animated white selection pill.
+- Redesigned quick settings: grouped cards, icons, Pixel-style mode chip and a Pixel look switch.
+- Full camera settings reskinned in dark Pixel styling with icons, a haptics toggle, Pixel look switch and About section.
+- Pixel look v2: filmic tone curve, lifted shadows, rolled-off highlights, warm midtones and row-streamed processing.
+- New Pro controls panel for exposure compensation and white balance presets (Auto, Daylight, Cloudy, Incandescent, Fluorescent).

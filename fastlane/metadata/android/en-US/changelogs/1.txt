@@ -1,0 +1,8 @@
+First build.
+
+- Pixel-style dark camera UI with a white shutter, title-case mode pills and top controls.
+- Haptic feedback for the shutter, modes, lenses, flash, settings, gallery, timer and zoom.
+- CameraX vendor extensions (Auto, HDR, Night, Bokeh, Face Retouch).
+- Logical zoom / lens selector (0.6x-10x on the Galaxy S26).
+- Aperture's photo, video and QR modes plus advanced processing settings.
+- Adaptive Aura Camera launcher icon.

@@ -1,0 +1,9 @@
+Pixel UI overhaul.
+
+- New mode carousel: Photo, Video, Portrait and Night, with a smoothly animated selection pill.
+- Real CameraX vendor effects for Portrait and Night, plus HDR/Auto/Face Retouch where supported.
+- Quick settings bottom sheet: photo effect chips, aspect ratio, timer, grid and QR scanning; video quality, frame rate, dynamic range and microphone.
+- Photo-only sections are hidden in Video mode.
+- Wider Pixel-style zoom pill, circular gallery button, capture pulse and Scan-mode hint.
+- Back from Scan returns to Photo instead of closing the app.
+- Expanded haptic feedback across shutter, modes, lenses, flash, sheet controls and sliders.

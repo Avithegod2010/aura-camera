@@ -1,0 +1,8 @@
+Pixel look v1 for stills.
+
+- Optional Pixel look toggle in quick settings (default on).
+- Subtle Pixel-inspired contrast, warmth and saturation grade for JPEG stills.
+- EXIF metadata and GPS preserved; orientation normalized after re-encode.
+- Processing is serialized and skipped for RAW, Ultra HDR, single-capture and
+  captures above 16 MP.
+- Scan-mode hint added; back from Scan returns to Photo.

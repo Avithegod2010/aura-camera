@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Aura Camera contributors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/pixel_surface"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="32dp">
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_sheet_handle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/camera_quick_settings"
+                android:textColor="@color/pixel_text_primary"
+                android:textSize="24sp" />
+
+            <ImageButton
+                android:id="@+id/sheetCloseButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/camera_close"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/pixel_text_primary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/sheetModeLabel"
+            style="@style/Widget.Aura.ModeLabel"
+            android:layout_marginTop="6dp"
+            android:text="@string/camera_mode_photo" />
+
+        <LinearLayout
+            android:id="@+id/photoSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.Aura.SectionLabel"
+                android:text="@string/camera_photo_section" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/effectChipGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:paddingVertical="4dp"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp"
+                app:selectionRequired="false"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEffectAuto"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/effect_auto"
+                    app:chipIcon="@drawable/ic_auto_awesome" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEffectHdr"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/effect_hdr"
+                    app:chipIcon="@drawable/ic_hdr_on" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEffectNight"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/camera_style_night"
+                    app:chipIcon="@drawable/ic_clear_night" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEffectPortrait"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/camera_style_portrait"
+                    app:chipIcon="@drawable/ic_effect_bokeh" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEffectFaceRetouch"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/effect_face_retouch"
+                    app:chipIcon="@drawable/ic_face_retouching_natural" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEffectNone"
+                    style="@style/Widget.Aura.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/effect_none" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <LinearLayout style="@style/Widget.Aura.SettingsCard">
+
+                <LinearLayout
+                    android:id="@+id/aspectRatioRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_aspect_ratio" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_aspect_ratio" />
+
+                    <TextView
+                        android:id="@+id/aspectRatioValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+
+                <View style="@style/Widget.Aura.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/timerRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_timer_off" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_timer" />
+
+                    <TextView
+                        android:id="@+id/timerValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+
+                <View style="@style/Widget.Aura.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/gridRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_grid_3x3" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_grid" />
+
+                    <TextView
+                        android:id="@+id/gridValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+
+                <View style="@style/Widget.Aura.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/pixelLookRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_pixel_look" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_pixel_look" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/pixelLookSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/Widget.Aura.SectionLabel"
+                android:text="@string/camera_tools_section" />
+
+            <LinearLayout style="@style/Widget.Aura.SettingsCard">
+
+                <LinearLayout
+                    android:id="@+id/scanQrRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_qr_code" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_scan_qr" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Value"
+                        android:text="@string/camera_open" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/videoSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Widget.Aura.SectionLabel"
+                android:text="@string/video_header" />
+
+            <LinearLayout style="@style/Widget.Aura.SettingsCard">
+
+                <LinearLayout
+                    android:id="@+id/videoQualityRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_4k" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_video_quality" />
+
+                    <TextView
+                        android:id="@+id/videoQualityValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+
+                <View style="@style/Widget.Aura.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/videoFrameRateRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_video_frame_rate" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_video_frame_rate" />
+
+                    <TextView
+                        android:id="@+id/videoFrameRateValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+
+                <View style="@style/Widget.Aura.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/videoDynamicRangeRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_hdr_on" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_video_dynamic_range" />
+
+                    <TextView
+                        android:id="@+id/videoDynamicRangeValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+
+                <View style="@style/Widget.Aura.Divider" />
+
+                <LinearLayout
+                    android:id="@+id/micRow"
+                    style="@style/Widget.Aura.SettingsRow"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        style="@style/Widget.Aura.SettingsRow.Icon"
+                        android:src="@drawable/ic_mic_on" />
+
+                    <TextView
+                        style="@style/Widget.Aura.SettingsRow.Title"
+                        android:text="@string/camera_microphone" />
+
+                    <TextView
+                        android:id="@+id/micValue"
+                        style="@style/Widget.Aura.SettingsRow.Value" />
+
+                    <ImageView style="@style/Widget.Aura.SettingsRow.Chevron" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/allSettingsButton"
+            style="@style/Widget.Aura.TonalButton"
+            android:layout_marginTop="24dp"
+            android:text="@string/camera_all_settings"
+            app:icon="@drawable/ic_settings" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

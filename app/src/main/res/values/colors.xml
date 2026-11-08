@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="gray_10">#FFF6FAFA</color>
+    <color name="gray_60">#FF2A3232</color>
+    <color name="dark_grey">#FF444444</color>
+    <color name="yellow">#E9B650</color>
+    <color name="rec_red">#FFE95950</color>
+
+    <!--
+      Pixel Camera inspired Material 3 dark palette.
+
+      The camera chrome sits on top of the viewfinder, so it uses the fixed
+      dark/white tokens below instead of wallpaper colours. The settings and
+      sheets use the same neutral tonal ladder so every surface has a clear
+      Material You elevation step without relying on translucency.
+    -->
+    <color name="pixel_black">#FF000000</color>
+    <color name="pixel_surface">#FF131314</color>
+    <color name="pixel_surface_lowest">#FF0C0C0D</color>
+    <color name="pixel_surface_low">#FF1A1A1B</color>
+    <color name="pixel_surface_variant">#FF1E1F20</color>
+    <color name="pixel_surface_high">#FF282A2C</color>
+    <color name="pixel_surface_highest">#FF333537</color>
+
+    <color name="pixel_text_primary">#FFF2F2F2</color>
+    <color name="pixel_text_secondary">#FFC4C7C5</color>
+    <color name="pixel_text_tertiary">#FF8E918F</color>
+
+    <color name="pixel_accent">#FF8AB4F8</color>
+    <color name="pixel_accent_light">#FFA8C7FA</color>
+    <color name="pixel_on_primary">#FF062E6F</color>
+
+    <!-- White pill selection, exactly like Pixel Camera. -->
+    <color name="pixel_pill">#FFFFFFFF</color>
+    <color name="pixel_on_pill">#FF131314</color>
+
+    <color name="pixel_outline">#FF8E918F</color>
+    <color name="pixel_outline_variant">#FF444746</color>
+    <color name="pixel_scrim">#99000000</color>
+    <color name="pixel_divider">#1F9AA0A6</color>
+    <color name="pixel_control_scrim">#00000000</color>
+
+    <!-- White camera icons on the viewfinder. -->
+    <color name="pixel_camera_icon">#FFFFFFFF</color>
+</resources>

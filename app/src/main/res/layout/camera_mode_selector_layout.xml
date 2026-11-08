@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Aura Camera contributors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="6dp">
+
+    <HorizontalScrollView
+        android:id="@+id/modeScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <FrameLayout
+            android:id="@+id/modeContent"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cameraModeHighlightButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center_vertical"
+                android:backgroundTint="?attr/colorSecondaryContainer"
+                android:clickable="false"
+                android:elevation="0dp"
+                android:enabled="true"
+                android:focusable="false"
+                android:minHeight="40dp"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                app:cornerRadius="20dp"
+                app:iconPadding="0dp"
+                app:strokeWidth="0dp" />
+
+            <LinearLayout
+                android:id="@+id/cameraModeButtonsLinearLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="horizontal" />
+        </FrameLayout>
+    </HorizontalScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/videoDurationButton"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_gravity="center"
+        android:backgroundTint="@color/rec_red"
+        android:enabled="false"
+        android:minHeight="32dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="0dp"
+        android:textColor="@android:color/white"
+        android:textSize="13sp"
+        android:visibility="gone"
+        app:cornerRadius="16dp"
+        app:iconPadding="0dp"
+        tools:text="3:13:37" />
+
+</FrameLayout>

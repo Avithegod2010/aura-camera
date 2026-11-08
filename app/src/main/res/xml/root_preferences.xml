@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Aura Camera contributors
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/general_header">
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_brightness"
+            app:iconSpaceReserved="true"
+            app:key="bright_screen"
+            app:summary="@string/bright_screen_summary"
+            app:title="@string/bright_screen_title" />
+
+        <SwitchPreference
+            app:defaultValue="true"
+            app:icon="@drawable/ic_vibration"
+            app:iconSpaceReserved="true"
+            app:key="haptics"
+            app:summary="@string/haptics_summary"
+            app:title="@string/haptics_title" />
+
+        <SwitchPreference
+            app:defaultValue="true"
+            app:icon="@drawable/ic_volume_up"
+            app:iconSpaceReserved="true"
+            app:key="shutter_sound"
+            app:summary="@string/shutter_sound_summary"
+            app:title="@string/shutter_sound_title" />
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_straighten"
+            app:iconSpaceReserved="true"
+            app:key="leveler"
+            app:summary="@string/leveler_summary"
+            app:title="@string/leveler_title" />
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_location_on"
+            app:iconSpaceReserved="true"
+            app:key="save_location"
+            app:summary="@string/save_location_summary"
+            app:title="@string/save_location_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/photos_header">
+
+        <SwitchPreference
+            app:defaultValue="true"
+            app:icon="@drawable/ic_pixel_look"
+            app:iconSpaceReserved="true"
+            app:key="pixel_look"
+            app:summary="@string/pixel_look_summary"
+            app:title="@string/pixel_look_title" />
+
+        <ListPreference
+            app:defaultValue="minimize_latency"
+            app:entries="@array/photo_capture_mode_entries"
+            app:entryValues="@array/photo_capture_mode_values"
+            app:icon="@drawable/ic_image"
+            app:iconSpaceReserved="true"
+            app:key="photo_capture_mode"
+            app:title="@string/photo_capture_mode_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_bolt"
+            app:iconSpaceReserved="true"
+            app:key="enable_zsl"
+            app:summary="@string/enable_zsl_summary"
+            app:title="@string/enable_zsl_title" />
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_hdr_on"
+            app:iconSpaceReserved="true"
+            app:key="use_photo_jpeg_ultra_hdr"
+            app:summary="@string/use_photo_jpeg_ultra_hdr_summary"
+            app:title="@string/use_photo_jpeg_ultra_hdr_title" />
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:icon="@drawable/ic_raw_on"
+            app:iconSpaceReserved="true"
+            app:key="enable_raw_image_capture"
+            app:summary="@string/enable_raw_image_capture_summary"
+            app:title="@string/enable_raw_image_capture_title" />
+
+        <SwitchPreference
+            app:defaultValue="false"
+            app:dependency="enable_raw_image_capture"
+            app:icon="@drawable/ic_raw_on"
+            app:iconSpaceReserved="true"
+            app:key="disable_jpeg_with_raw"
+            app:summary="@string/disable_jpeg_with_raw_summary"
+            app:title="@string/disable_jpeg_with_raw_title" />
+
+        <SwitchPreference
+            app:defaultValue="true"
+            app:icon="@drawable/ic_flip_camera"
+            app:iconSpaceReserved="true"
+            app:key="photo_ffc_mirror"
+            app:summary="@string/photo_ffc_mirror_summary"
+            app:title="@string/photo_ffc_mirror_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/video_header">
+
+        <SwitchPreference
+            app:defaultValue="true"
+            app:icon="@drawable/ic_videocam"
+            app:iconSpaceReserved="true"
+            app:key="video_stabilization"
+            app:summary="@string/video_stabilization_summary"
+            app:title="@string/video_stabilization_title" />
+
+        <ListPreference
+            app:defaultValue="off"
+            app:entries="@array/video_mirror_mode_entries"
+            app:entryValues="@array/video_mirror_mode_values"
+            app:icon="@drawable/ic_flip_camera"
+            app:iconSpaceReserved="true"
+            app:key="video_mirror_mode"
+            app:title="@string/video_mirror_mode_title"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/controls_header">
+
+        <Preference
+            app:fragment="dev.anish.auracamera.SettingsActivity$GesturesSettingsFragment"
+            app:icon="@drawable/ic_touch_app"
+            app:iconSpaceReserved="true"
+            app:title="@string/gestures_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/advanced_header">
+
+        <Preference
+            app:fragment="dev.anish.auracamera.SettingsActivity$ProcessingSettingsFragment"
+            app:icon="@drawable/ic_tune"
+            app:iconSpaceReserved="true"
+            app:title="@string/processing_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/about_header">
+
+        <Preference
+            app:icon="@drawable/ic_info"
+            app:iconSpaceReserved="true"
+            app:key="about_version"
+            app:selectable="false"
+            app:title="@string/about_version_title" />
+
+        <Preference
+            app:icon="@drawable/ic_book"
+            app:iconSpaceReserved="true"
+            app:key="about_license"
+            app:title="@string/about_license_title"
+            app:summary="@string/about_license_summary" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

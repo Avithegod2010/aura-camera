@@ -1,0 +1,8 @@
+Material You restyle: Pixel Camera surfaces, white selection pills and M3 controls.
+
+- Replaced the liquid-glass chrome with solid Material 3 tonal surfaces and bare white top icons.
+- Zoom capsule, mode carousel and lens selector now use Pixel-style white pill selection on opaque tonal backgrounds.
+- Quick settings rebuilt with filled 16dp cards, 14sp section labels, 24sp sheet titles and Material 3 switches.
+- Pro controls now group the exposure slider and white balance chips in tonal cards.
+- Settings screen uses a flat Pixel-style toolbar and dark tonal surfaces.
+- Removed hairline borders, translucent fills and shadows from the camera chrome.
