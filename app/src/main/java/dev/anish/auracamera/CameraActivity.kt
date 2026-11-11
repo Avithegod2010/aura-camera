@@ -5,11 +5,13 @@
 
 package dev.anish.auracamera
 
+import android.Manifest
 import android.animation.ValueAnimator
 import android.app.KeyguardManager
 import android.content.ClipData
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Rect
@@ -54,6 +56,7 @@ import androidx.camera.view.ScreenFlashView
 import androidx.camera.viewfinder.core.ZoomGestureDetector
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -592,6 +595,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
 
         shutterButton.setOnClickListener {
+            if (viewModel.cameraMode.value == CameraMode.VIDEO &&
+                viewModel.cameraState.value == CameraState.IDLE
+            ) {
+                requestNotificationPermissionIfNeeded()
+            }
+
             // Shutter animation
             when (viewModel.cameraMode.value) {
                 CameraMode.PHOTO -> startShutterAnimation(ShutterAnimation.PhotoCapture)
@@ -731,6 +740,16 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.onActivityStarted()
+    }
+
+    override fun onStop() {
+        viewModel.onActivityStopped()
+        super.onStop()
+    }
+
     override fun onDestroy() {
         cameraSettingsSheet?.dismiss()
         proControlsSheet?.dismiss()
@@ -742,6 +761,26 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         viewFinder.controller = null
 
         super.onDestroy()
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return
+        }
+
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+            REQUEST_NOTIFICATION_PERMISSION,
+        )
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?) = when (capturePreviewLayout.isVisible) {
@@ -1400,6 +1439,15 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
      * Rebind cameraProvider use cases
      */
     private fun bindCameraUseCases(cameraConfiguration: CameraConfiguration) {
+        // A video capture keeps the camera bound while the Activity is stopped.
+        // On resume the configuration flow re-emits; don't unbind/rebind it.
+        if (viewModel.cameraState.value.isRecordingVideo ||
+            viewModel.cameraState.value == CameraState.PRE_RECORDING_VIDEO
+        ) {
+            Log.d(LOG_TAG, "Skipping camera rebind while video capture is active")
+            return
+        }
+
         require(viewModel.cameraState.value == CameraState.IDLE) {
             "Trying to rebind camera while camera is not in IDLE state"
         }
@@ -1555,8 +1603,9 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         viewModel.cameraController.cameraSelector = cameraSelector
         viewModel.cameraController.setEnabledUseCases(cameraUseCases)
 
-        // Bind camera controller to lifecycle
-        viewModel.cameraController.bindToLifecycle(this)
+        // Bind camera controller to the camera lifecycle, not the Activity
+        // lifecycle, so background video recording can keep running.
+        viewModel.cameraController.bindToLifecycle(viewModel.cameraLifecycleOwner)
 
         // Wait for camera to be ready
         lifecycleScope.launch {
@@ -2034,6 +2083,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         private const val MSG_HIDE_FOCUS_RING = 1
         private const val MSG_HIDE_EXPOSURE_SLIDER = 2
         private const val MSG_ON_PINCH_TO_ZOOM = 3
+
+        private const val REQUEST_NOTIFICATION_PERMISSION = 100
 
         // We need to return something small enough so as not to overwhelm Binder. 1MB is the
         // per-process limit across all transactions. Camera2 sets a max pixel count of 51200.

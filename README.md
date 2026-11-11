@@ -8,7 +8,7 @@ processing on Samsung Exynos hardware.
 
 ## Status
 
-**0.5.0 — Material You restyle.**
+**0.6.0 - background video recording.**
 
 Tested on a Samsung Galaxy S26 base model:
 
@@ -64,6 +64,12 @@ Tested on a Samsung Galaxy S26 base model:
     microphone toggle, pause/resume, mirroring
   - advanced processing controls: sharpening, denoising, shading, chromatic
     aberration, distortion and hot-pixel correction
+- Background video recording:
+  - recording continues when you switch apps or lock the screen
+  - camera and microphone foreground service with a persistent,
+    lock-screen-visible notification and Stop action
+  - partial wake lock keeps encoding alive with the display off
+  - returning to the app restores the existing camera task and recording timer
 - Pro controls panel:
   - exposure compensation slider
   - white balance presets: Auto, Daylight, Cloudy, Incandescent, Fluorescent
@@ -159,6 +165,11 @@ more RAM.
   colour/tone grade on top of the device's JPEG processing.
 - Pro controls currently expose exposure compensation and white balance only.
   Manual ISO, shutter, focus and histogram are not implemented yet.
+- Background recording stops if Aura Camera is swiped away from Recents or
+  force-stopped. Continuing after task removal would require the camera session
+  to live entirely in the recording service.
+- Android requires an ongoing foreground-service notification while recording;
+  the camera and microphone privacy indicators remain visible in the background.
 - The full-bleed viewfinder means stills are currently cropped to the
   viewfinder aspect ratio (about 19.5:9) even when 4:3 is selected. Fixing this
   needs a viewport-aware preview/scaling pass and is deferred.

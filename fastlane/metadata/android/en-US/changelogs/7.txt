@@ -1,0 +1,8 @@
+Background video recording.
+
+- Video now keeps recording when you switch apps or lock the screen.
+- Added a camera and microphone foreground service with a persistent notification and a Stop action.
+- The notification is visible on the lock screen so recording can be stopped without unlocking.
+- Added a partial wake lock so encoding continues with the display off.
+- Fixed a crash when returning to the app during an active recording.
+- Restored the existing camera task instead of opening a second camera instance.

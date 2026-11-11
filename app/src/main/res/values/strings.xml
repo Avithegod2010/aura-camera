@@ -300,4 +300,11 @@
     <string name="video_mirror_mode_off">Off</string>
     <string name="video_mirror_mode_on">On</string>
     <string name="video_mirror_mode_on_ffc_only">Front facing camera only</string>
+
+    <!-- Background video recording -->
+    <string name="video_recording_notification_channel">Video recording</string>
+    <string name="video_recording_notification_channel_description">Keeps video recording active while Aura Camera is in the background.</string>
+    <string name="video_recording_notification_title">Recording video</string>
+    <string name="video_recording_notification_text">Aura Camera is recording in the background. Tap to return.</string>
+    <string name="video_recording_notification_stop">Stop</string>
 </resources>

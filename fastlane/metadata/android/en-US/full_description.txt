@@ -6,6 +6,8 @@ The quick settings sheet uses filled Material You cards for effects, aspect rati
 
 A Pro controls panel adds exposure compensation and white balance presets (Auto, Daylight, Cloudy, Incandescent, Fluorescent), applied to preview and capture through Camera2 interop.
 
+Video recording continues when you switch to another app or lock the screen. A camera and microphone foreground service keeps the session visible with an ongoing notification and a Stop action, and a partial wake lock keeps encoding alive while the display is off.
+
 Aura Camera also adds a consistent haptic vocabulary: a crisp shutter confirmation, light ticks for mode and lens changes, and feedback for flash, settings, gallery, timer, Pro and zoom controls.
 
 The Pixel look is a still-image tone and colour grade with a filmic S-curve, lifted shadows, rolled-off highlights, warm midtones and a restrained saturation lift. It preserves EXIF and GPS metadata, normalises orientation and streams pixels row by row to keep memory use bounded.

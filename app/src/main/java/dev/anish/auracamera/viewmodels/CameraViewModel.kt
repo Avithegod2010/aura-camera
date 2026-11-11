@@ -91,6 +91,7 @@ import dev.anish.auracamera.models.TimerMode
 import dev.anish.auracamera.models.WhiteBalancePreset
 import dev.anish.auracamera.qr.QrImageAnalyzer
 import dev.anish.auracamera.repositories.CameraRepository
+import dev.anish.auracamera.service.VideoRecordingService
 import dev.anish.auracamera.utils.CameraSoundsUtils
 import dev.anish.auracamera.utils.PixelLookProcessor
 import dev.anish.auracamera.utils.StorageUtils
@@ -143,6 +144,15 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
      * CameraX's [LifecycleCameraController].
      */
     val cameraController = LifecycleCameraController(applicationContext)
+
+    /**
+     * Lifecycle used by [cameraController].
+     *
+     * This is deliberately not the Activity lifecycle: when a video recording
+     * is active it stays RESUMED after the Activity is stopped so the capture
+     * keeps running in the background.
+     */
+    val cameraLifecycleOwner = CameraLifecycleOwner()
 
     /**
      * Mutex used to rebind the camera.
@@ -297,6 +307,46 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
      * Current camera state.
      */
     val cameraState = MutableStateFlow(CameraState.IDLE)
+
+    /**
+     * Whether [dev.anish.auracamera.CameraActivity] is currently started.
+     */
+    private var activityStarted = false
+
+    init {
+        viewModelScope.launch {
+            cameraState.collectLatest { state ->
+                if (!activityStarted &&
+                    !state.isRecordingVideo &&
+                    state != CameraState.PRE_RECORDING_VIDEO
+                ) {
+                    cameraLifecycleOwner.pause()
+                }
+            }
+        }
+    }
+
+    /**
+     * Called when CameraActivity starts. The camera needs to be active while
+     * the UI is visible, even if no recording is running.
+     */
+    fun onActivityStarted() {
+        activityStarted = true
+        cameraLifecycleOwner.resume()
+    }
+
+    /**
+     * Called when CameraActivity stops. Keep the camera alive only while a
+     * video capture is active; otherwise release it until the UI returns.
+     */
+    fun onActivityStopped() {
+        activityStarted = false
+
+        val state = cameraState.value
+        if (!state.isRecordingVideo && state != CameraState.PRE_RECORDING_VIDEO) {
+            cameraLifecycleOwner.pause()
+        }
+    }
 
     /**
      * Current screen rotation.
@@ -991,7 +1041,10 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
     }
 
     override fun onCleared() {
+        VideoRecordingService.stop(applicationContext)
+
         cameraController.unbind()
+        cameraLifecycleOwner.destroy()
 
         cameraExecutor.shutdown()
 
@@ -1292,6 +1345,16 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         // Disallow state changes while we are about to prepare for recording video
         cameraState.value = CameraState.PRE_RECORDING_VIDEO
 
+        // Keep camera and microphone access alive if the user leaves the app.
+        VideoRecordingService.onStopRequested = {
+            videoRecording.value?.stop()
+        }
+        runCatching {
+            VideoRecordingService.start(applicationContext, videoMicMode.value)
+        }.onFailure {
+            Log.e(LOG_TAG, "Unable to start background recording service", it)
+        }
+
         // Update duration text
         videoRecordingDuration.value = 0L
 
@@ -1308,49 +1371,58 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         viewModelScope.launch {
             delay(delayTime)
 
-            // Start recording
-            videoRecording.value = cameraController.startRecording(
-                outputOptions,
-                videoAudioConfig,
-                cameraExecutor,
-            ) {
-                viewModelScope.launch {
-                    videoRecordEvent.emit(it)
-                }
-
-                when (it) {
-                    is VideoRecordEvent.Start -> {
-                        cameraState.value = CameraState.RECORDING_VIDEO
+            try {
+                // Start recording
+                val recording = cameraController.startRecording(
+                    outputOptions,
+                    videoAudioConfig,
+                    cameraExecutor,
+                ) {
+                    viewModelScope.launch {
+                        videoRecordEvent.emit(it)
                     }
 
-                    is VideoRecordEvent.Pause -> {
-                        cameraState.value = CameraState.RECORDING_VIDEO_PAUSED
-                    }
-
-                    is VideoRecordEvent.Resume -> {
-                        cameraState.value = CameraState.RECORDING_VIDEO
-                    }
-
-                    is VideoRecordEvent.Status -> {
-                        videoRecordingDuration.value = it.recordingStats.recordedDurationNanos
-                    }
-
-                    is VideoRecordEvent.Finalize -> {
-                        cameraSoundsUtils.playStopVideoRecording()
-                        if (it.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA) {
-                            Log.d(
-                                LOG_TAG,
-                                "Video capture succeeded: ${it.outputResults.outputUri}",
-                            )
-
-                            if (!inSingleCaptureMode.value) {
-                                mediaRepository.broadcastNewVideo(it.outputResults.outputUri)
-                            }
+                    when (it) {
+                        is VideoRecordEvent.Start -> {
+                            cameraState.value = CameraState.RECORDING_VIDEO
                         }
-                        cameraState.value = CameraState.IDLE
-                        videoRecording.value = null
+
+                        is VideoRecordEvent.Pause -> {
+                            cameraState.value = CameraState.RECORDING_VIDEO_PAUSED
+                        }
+
+                        is VideoRecordEvent.Resume -> {
+                            cameraState.value = CameraState.RECORDING_VIDEO
+                        }
+
+                        is VideoRecordEvent.Status -> {
+                            videoRecordingDuration.value = it.recordingStats.recordedDurationNanos
+                        }
+
+                        is VideoRecordEvent.Finalize -> {
+                            cameraSoundsUtils.playStopVideoRecording()
+                            if (it.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA) {
+                                Log.d(
+                                    LOG_TAG,
+                                    "Video capture succeeded: ${it.outputResults.outputUri}",
+                                )
+
+                                if (!inSingleCaptureMode.value) {
+                                    mediaRepository.broadcastNewVideo(it.outputResults.outputUri)
+                                }
+                            }
+                            VideoRecordingService.stop(applicationContext)
+                            cameraState.value = CameraState.IDLE
+                            videoRecording.value = null
+                        }
                     }
                 }
+                videoRecording.value = recording
+            } catch (exception: Throwable) {
+                Log.e(LOG_TAG, "Unable to start video recording", exception)
+                VideoRecordingService.stop(applicationContext)
+                cameraState.value = CameraState.IDLE
+                videoRecording.value = null
             }
         }
     }
