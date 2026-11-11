@@ -9,13 +9,9 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.util.AttributeSet
-import android.view.SurfaceView
 import android.view.TextureView
 import android.view.View
-import androidx.camera.view.PreviewView
-import androidx.core.view.children
 import dev.anish.auracamera.models.GridMode
-import kotlin.math.roundToInt
 
 /**
  * A simple view that shows a grid
@@ -33,7 +29,7 @@ class GridView(context: Context?, attributeSet: AttributeSet?) : View(context, a
             field = value
             invalidate()
         }
-    var previewView: PreviewView? = null
+    var previewView: TextureView? = null
         set(value) {
             field = value
             invalidate()
@@ -55,12 +51,8 @@ class GridView(context: Context?, attributeSet: AttributeSet?) : View(context, a
             return
         }
 
-        val surface = previewView.children.firstOrNull {
-            it is TextureView || it is SurfaceView
-        } ?: throw Exception("Unable to get preview image surface!")
-
-        val width = (surface.scaleX * surface.width).roundToInt().coerceIn(0, previewView.width)
-        val height = (surface.scaleY * surface.height).roundToInt().coerceIn(0, previewView.height)
+        val width = previewView.width
+        val height = previewView.height
 
         val wOffset = (this.width - width) / 2F
         val hOffset = (this.height - height) / 2F

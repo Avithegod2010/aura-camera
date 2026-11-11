@@ -10,8 +10,8 @@ import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.os.Build
 import android.util.AttributeSet
+import android.view.TextureView
 import androidx.appcompat.widget.AppCompatImageView
-import androidx.camera.view.PreviewView
 import dev.anish.auracamera.ext.stackBlur
 
 /**
@@ -20,7 +20,7 @@ import dev.anish.auracamera.ext.stackBlur
 class PreviewBlurView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : AppCompatImageView(context, attrs, defStyleAttr) {
-    var previewView: PreviewView? = null
+    var previewView: TextureView? = null
 
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

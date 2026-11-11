@@ -30,6 +30,7 @@ import android.util.Log
 import android.view.GestureDetector
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.TextureView
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.ImageButton
@@ -51,7 +52,6 @@ import androidx.camera.extensions.ExtensionMode
 import androidx.camera.video.QualitySelector
 import androidx.camera.video.VideoRecordEvent
 import androidx.camera.view.CameraController
-import androidx.camera.view.PreviewView
 import androidx.camera.view.ScreenFlashView
 import androidx.camera.viewfinder.core.ZoomGestureDetector
 import androidx.cardview.widget.CardView
@@ -136,6 +136,7 @@ import dev.anish.auracamera.utils.ExifUtils
 import dev.anish.auracamera.utils.GoogleLensUtils
 import dev.anish.auracamera.utils.Haptics
 import dev.anish.auracamera.utils.PermissionsManager
+import dev.anish.auracamera.utils.PersistentPreviewSurface
 import dev.anish.auracamera.utils.ShortcutsUtils
 import dev.anish.auracamera.utils.TimeUtils
 import dev.anish.auracamera.viewmodels.CameraViewModel
@@ -179,7 +180,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val timerButton by lazy { findViewById<ImageButton>(R.id.timerButton) }
     private val topBarLayout by lazy { findViewById<ViewGroup>(R.id.topBarLayout) }
     private val videoRecordingStateButton by lazy { findViewById<ImageButton>(R.id.videoRecordingStateButton) }
-    private val viewFinder by lazy { findViewById<PreviewView>(R.id.viewFinder) }
+    private val viewFinder by lazy { findViewById<TextureView>(R.id.viewFinder) }
+    private val persistentPreview by lazy { PersistentPreviewSurface(viewFinder) }
     private val viewFinderFocus by lazy { findViewById<ImageView>(R.id.viewFinderFocus) }
     private val zoomLevel by lazy { findViewById<HorizontalSlider>(R.id.zoomLevel) }
 
@@ -512,26 +514,20 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             handler.sendMessageDelayed(handler.obtainMessage(MSG_HIDE_EXPOSURE_SLIDER), 2000)
         }
 
-        // Observe preview stream state
-        viewFinder.previewStreamState.observe(this) {
-            when (it) {
-                PreviewView.StreamState.STREAMING -> {
-                    // Show grid
-                    gridView.alpha = 1f
-                    gridView.previewView = viewFinder
+        // Use the persistent preview surface for the camera stream.
+        persistentPreview.onFirstFrame = {
+            // Show grid
+            gridView.alpha = 1f
+            gridView.previewView = viewFinder
 
-                    // Hide preview blur
-                    previewBlurView.isVisible = false
+            // Hide preview blur
+            previewBlurView.isVisible = false
 
-                    // Issue capture if requested via assistant
-                    if ((launchedViaVoiceIntent || assistantIntent?.cameraOpenOnly != null)
-                        && assistantIntent?.cameraOpenOnly != true
-                    ) {
-                        shutterButton.performClick()
-                    }
-                }
-
-                else -> {}
+            // Issue capture if requested via assistant
+            if ((launchedViaVoiceIntent || assistantIntent?.cameraOpenOnly != null)
+                && assistantIntent?.cameraOpenOnly != true
+            ) {
+                shutterButton.performClick()
             }
         }
 
@@ -756,9 +752,6 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         // Detach CameraController from ScreenFlashView
         screenFlashView.setController(null)
-
-        // Detach CameraController from PreviewView
-        viewFinder.controller = null
 
         super.onDestroy()
     }
@@ -1369,8 +1362,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         permissionsManager.permissionStateFlow(Permission.CAMERA).collect { permissionState ->
             if (permissionState == PermissionState.GRANTED && !initialized) {
-                // Attach CameraController to PreviewView
-                viewFinder.controller = viewModel.cameraController
+                // Attach the persistent preview surface to the controller
+                persistentPreview.attach(viewModel.cameraController)
 
                 // Attach CameraController to ScreenFlashView
                 screenFlashView.setController(viewModel.cameraController)
@@ -1606,6 +1599,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // Bind camera controller to the camera lifecycle, not the Activity
         // lifecycle, so background video recording can keep running.
         viewModel.cameraController.bindToLifecycle(viewModel.cameraLifecycleOwner)
+        persistentPreview.attach(viewModel.cameraController, force = true)
 
         // Wait for camera to be ready
         lifecycleScope.launch {

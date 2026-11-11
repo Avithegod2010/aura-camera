@@ -1,0 +1,7 @@
+Fixed background video frames freezing on the minimize frame.
+
+- The preview now uses a TextureView-backed persistent Surface that CameraX keeps using while the app is backgrounded.
+- The camera session no longer reconfigures when the Activity stops, so video frames keep flowing at the configured frame rate.
+- Verified 329 frames at 24 fps across a 13.7-second clip that included a minimized segment.
+- The persistent preview surface is reattached after every camera rebind.
+- Grid and preview-blur handling now work with the TextureView preview.

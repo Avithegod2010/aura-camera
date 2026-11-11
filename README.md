@@ -8,7 +8,7 @@ processing on Samsung Exynos hardware.
 
 ## Status
 
-**0.6.0 - background video recording.**
+**0.6.1 - background video frames fixed.**
 
 Tested on a Samsung Galaxy S26 base model:
 
@@ -66,6 +66,9 @@ Tested on a Samsung Galaxy S26 base model:
     aberration, distortion and hot-pixel correction
 - Background video recording:
   - recording continues when you switch apps or lock the screen
+  - video frames keep flowing instead of freezing: the preview uses a
+    TextureView-backed persistent Surface, so CameraX keeps the same camera
+    session while the Activity is stopped
   - camera and microphone foreground service with a persistent,
     lock-screen-visible notification and Stop action
   - partial wake lock keeps encoding alive with the display off

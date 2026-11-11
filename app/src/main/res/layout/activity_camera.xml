@@ -14,7 +14,7 @@
     tools:context=".CameraActivity">
 
     <!-- Full-bleed viewfinder, Pixel style. Controls float on top. -->
-    <androidx.camera.view.PreviewView
+    <android.view.TextureView
         android:id="@+id/viewFinder"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -22,8 +22,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:scaleType="fillCenter" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <dev.anish.auracamera.ui.views.PreviewBlurView
         android:id="@+id/previewBlurView"
