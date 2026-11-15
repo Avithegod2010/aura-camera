@@ -15,7 +15,6 @@
     <string name="image_view_description">Podgląd obrazu</string>
     <string name="pro_button_description">Zaawansowane</string>
     <string name="shutter_button_description">Migawka</string>
-    <string name="video_recording_state_button_description">Wstrzymaj/wznawiaj nagrywanie wideo</string>
     <string name="timer_off">TIMER WYŁ.</string>
     <string name="timer_3">TIMER 3s</string>
     <string name="timer_10">TIMER 10s</string>

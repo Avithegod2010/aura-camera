@@ -15,7 +15,6 @@
     <string name="image_view_description">Попередній перегляд зображення</string>
     <string name="pro_button_description">Професійні налаштування</string>
     <string name="shutter_button_description">Затвор</string>
-    <string name="video_recording_state_button_description">Призупинити/продовжити запис відео</string>
     <string name="timer_off">ТАЙМЕР ВИМКНЕНО</string>
     <string name="timer_3">Таймер 3 с</string>
     <string name="timer_10">Таймер 10 с</string>

@@ -14,7 +14,6 @@
     <string name="google_lens_button_description">Abrir Google Lens</string>
     <string name="pro_button_description">Configuración Pro</string>
     <string name="shutter_button_description">Obturador</string>
-    <string name="video_recording_state_button_description">Posar/siguir cola grabación de videu</string>
     <string name="timer_off">ENSIN TEMPORIZADOR</string>
     <string name="timer_3">TEMPORIZADOR A 3s</string>
     <string name="timer_10">TEMPORIZADOR A 10s</string>

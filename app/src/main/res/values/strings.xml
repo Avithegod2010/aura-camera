@@ -62,7 +62,6 @@
     <string name="white_balance_incandescent">Incandescent</string>
     <string name="white_balance_fluorescent">Fluorescent</string>
     <string name="shutter_button_description">Shutter</string>
-    <string name="video_recording_state_button_description">Pause/resume video recording</string>
     <string name="video_recording_state_button_pause">Pause video recording</string>
     <string name="video_recording_state_button_resume">Resume video recording</string>
     <string name="camera_preview_description">Camera preview</string>

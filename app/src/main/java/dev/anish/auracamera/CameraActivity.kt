@@ -1511,6 +1511,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             viewModel.cameraState.value == CameraState.PRE_RECORDING_VIDEO
         ) {
             Log.d(LOG_TAG, "Skipping camera rebind while video capture is active")
+            // A recreated Activity has a fresh TextureView. Attach its preview
+            // surface to the existing controller without disturbing the active
+            // VideoCapture.
+            persistentPreview.attach(viewModel.cameraController, force = true)
             return
         }
 
@@ -1673,6 +1677,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // lifecycle, so background video recording can keep running.
         viewModel.cameraController.bindToLifecycle(viewModel.cameraLifecycleOwner)
         persistentPreview.attach(viewModel.cameraController, force = true)
+        viewModel.cameraController.isTapToFocusEnabled =
+            !viewModel.manualControl.value.focusEnabled
 
         // Wait for camera to be ready
         lifecycleScope.launch {

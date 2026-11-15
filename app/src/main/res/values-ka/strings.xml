@@ -15,7 +15,6 @@
     <string name="image_view_description">სურათის შეთვალიერება</string>
     <string name="pro_button_description">გამოცდილთათვის</string>
     <string name="shutter_button_description">ფოტოჩამკეტი</string>
-    <string name="video_recording_state_button_description">ვიდეოს ჩაწერის შეჩერება/განგრძობა</string>
     <string name="timer_off">ᲣᲙᲣᲗᲕᲚᲐ ᲒᲐᲛᲝᲠᲗ.</string>
     <string name="timer_3">ᲣᲙᲣᲗᲕᲚᲐ 3ᲬᲛ</string>
     <string name="timer_10">ᲣᲙᲣᲗᲕᲚᲐ 10ᲬᲛ</string>

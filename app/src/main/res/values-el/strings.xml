@@ -15,7 +15,6 @@
     <string name="image_view_description">Προεπισκόπηση εικόνας</string>
     <string name="pro_button_description">Προηγμένες ρυθμίσεις</string>
     <string name="shutter_button_description">Κλείστρο</string>
-    <string name="video_recording_state_button_description">Παύση/συνέχιση της εγγραφής βίντεο</string>
     <string name="timer_off">ΧΡΟΝΟΜΕΤΡΟ OFF</string>
     <string name="timer_3">ΧΡΟΝΟΜΕΤΡΟ 3δ</string>
     <string name="timer_10">ΧΡΟΝΟΜΕΤΡΟ 10δ</string>

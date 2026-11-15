@@ -15,7 +15,6 @@
     <string name="image_view_description">Vista prèvia de la imatge</string>
     <string name="pro_button_description">Configuració pro</string>
     <string name="shutter_button_description">Obturador</string>
-    <string name="video_recording_state_button_description">Pausa/reprèn la gravació de vídeo</string>
     <string name="timer_off">TEMPORITZADOR DESACTIVAT</string>
     <string name="timer_3">TEMPORITZADOR 3s</string>
     <string name="timer_10">TEMPORITZADOR 10s</string>

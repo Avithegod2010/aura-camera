@@ -15,7 +15,6 @@
     <string name="image_view_description">Förhandsvisning av bild</string>
     <string name="pro_button_description">Expertinställningar</string>
     <string name="shutter_button_description">Slutare</string>
-    <string name="video_recording_state_button_description">Pausa/återuppta videoinspelning</string>
     <string name="timer_off">TIMER AV</string>
     <string name="timer_3">TIMER 3s</string>
     <string name="timer_10">TIMER 10s</string>

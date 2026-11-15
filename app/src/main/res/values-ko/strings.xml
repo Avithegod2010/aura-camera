@@ -15,7 +15,6 @@
     <string name="image_view_description">이미지 미리보기</string>
     <string name="pro_button_description">전문가 설정</string>
     <string name="shutter_button_description">셔터</string>
-    <string name="video_recording_state_button_description">동영상 녹화 일시 정지/다시 시작</string>
     <string name="timer_off">타이머 꺼짐</string>
     <string name="timer_3">타이머 3초</string>
     <string name="timer_10">타이머 10초</string>

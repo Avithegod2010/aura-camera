@@ -21,6 +21,10 @@ Tested on a Samsung Galaxy S26 base model:
 | Capabilities | RAW, MANUAL_SENSOR, MANUAL_POST_PROCESSING, BURST_CAPTURE, LOGICAL_MULTI_CAMERA, 10-bit HDR |
 | Zoom range | 0.6x–10x on the logical back camera |
 
+The last device-validated build was 0.6.1. The 0.7.0–0.9.0 capture,
+preview-bridge, accessibility and Pro changes are code- and CI-verified but not
+yet re-tested on the phone.
+
 ## Implemented in this build
 
 - Pixel-style dark camera UI:
@@ -138,8 +142,8 @@ These are the next milestones, in order:
    - RAW/JPEG capture with edge enhancement and noise reduction disabled
    - aligned multi-frame HDR/Night fallback
 2. **Pro mode follow-ups** - metering modes, focus peaking, a RAW shortcut and
-   manual controls inside HDR/Night/Portrait extensions. Manual ISO, shutter,
-   focus and the live histogram are implemented in 0.9.0.
+   manual controls inside HDR/Night/Portrait extensions. The ISO, shutter,
+   focus and histogram core shipped in 0.9.0.
 3. **More modes** — Slow-mo, Hyperlapse, Panorama, Document, Macro and Dual View.
 4. **Settings parity** — Camera Assistant equivalents: auto lens switching,
    quick-tap shutter, focus priority, picture softening, timer multi-photo,
@@ -247,7 +251,7 @@ manual dispatch.
   and RTL layout need an on-device check with TalkBack enabled.
 - The new strings are translated into nine major locales; the other locales fall
   back to English until translations arrive.
-- The R8 release build is not yet installed or exercised on the phone.
+- The R8 release build is validated by CI but is not yet installed on the phone.
 - F-Droid and IzzyOnDroid listings need the repository to be public, screenshots
   and a feature graphic. The screenshots are pending the physical phone.
 - The package ID is still `dev.anish.auracamera`; decide on the final ID before

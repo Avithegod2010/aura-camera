@@ -15,7 +15,6 @@
     <string name="image_view_description">Pré-visualização da imagem</string>
     <string name="pro_button_description">Configurações Pro</string>
     <string name="shutter_button_description">Obturador</string>
-    <string name="video_recording_state_button_description">Pausar/retomar gravação </string>
     <string name="timer_off">TIMER DESATIVADO</string>
     <string name="timer_3">TIMER DE 3s</string>
     <string name="timer_10">TIMER DE 10s</string>

@@ -15,7 +15,6 @@
     <string name="image_view_description">Predogled slike</string>
     <string name="pro_button_description">Pro nastavitve</string>
     <string name="shutter_button_description">Sprožilec</string>
-    <string name="video_recording_state_button_description">Premor/nadaljevanje snemanja videoposnetka</string>
     <string name="timer_off">ODŠTEVALNIK IZKLOPLJEN</string>
     <string name="timer_3">ODŠTEVALNIK 3s</string>
     <string name="timer_10">ODŠTEVALNIK 10s</string>

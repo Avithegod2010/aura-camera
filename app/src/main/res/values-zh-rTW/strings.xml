@@ -15,7 +15,6 @@
     <string name="image_view_description">圖像預覽</string>
     <string name="pro_button_description">專業設定</string>
     <string name="shutter_button_description">快門</string>
-    <string name="video_recording_state_button_description">暫停/繼續影片錄製</string>
     <string name="timer_off">計時器已關閉</string>
     <string name="timer_3">3 秒</string>
     <string name="timer_10">10 秒</string>

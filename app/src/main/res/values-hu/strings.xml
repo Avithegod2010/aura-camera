@@ -15,7 +15,6 @@
     <string name="image_view_description">Képelőnézet</string>
     <string name="pro_button_description">Pro-beállítások</string>
     <string name="shutter_button_description">Exponálógomb</string>
-    <string name="video_recording_state_button_description">Videófelvétel megállítása/folytatása</string>
     <string name="timer_off">IDŐZÍTŐ KI</string>
     <string name="timer_3">IDŐZÍTŐ 3mp</string>
     <string name="timer_10">IDŐZÍTŐ 10mp</string>

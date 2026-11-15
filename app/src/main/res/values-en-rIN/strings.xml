@@ -15,7 +15,6 @@
     <string name="image_view_description">Image preview</string>
     <string name="pro_button_description">Pro settings</string>
     <string name="shutter_button_description">Shutter</string>
-    <string name="video_recording_state_button_description">Pause/resume video recording</string>
     <string name="timer_off">Off</string>
     <string name="timer_3">3 s</string>
     <string name="timer_10">10 s</string>

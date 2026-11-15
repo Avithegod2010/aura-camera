@@ -15,7 +15,6 @@
     <string name="image_view_description">Предпросмотр изображения</string>
     <string name="pro_button_description">Профессиональные настройки</string>
     <string name="shutter_button_description">Затвор</string>
-    <string name="video_recording_state_button_description">Пауза/возобновление видеозаписи</string>
     <string name="timer_off">АВТОСПУСК ОТКЛЮЧЕН</string>
     <string name="timer_3">ТАЙМЕР 3 сек.</string>
     <string name="timer_10">ТАЙМЕР 10 сек.</string>

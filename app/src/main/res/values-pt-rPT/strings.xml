@@ -15,7 +15,6 @@
     <string name="image_view_description">Pré-visualização da imagem</string>
     <string name="pro_button_description">Definições avançadas</string>
     <string name="shutter_button_description">Obturador</string>
-    <string name="video_recording_state_button_description">Pausar/continuar gravação</string>
     <string name="timer_off">TEMPORIZADOR DESLIGADO</string>
     <string name="timer_3">TEMPORIZADOR 3s</string>
     <string name="timer_10">TEMPORIZADOR 10s</string>

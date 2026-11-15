@@ -15,7 +15,6 @@
     <string name="image_view_description">Xem trước hình ảnh</string>
     <string name="pro_button_description">Cài đặt chuyên nghiệp</string>
     <string name="shutter_button_description">Màn trập</string>
-    <string name="video_recording_state_button_description">Tạm dừng/tiếp tục quay phim</string>
     <string name="timer_off">TẮT BỘ TÍNH GIỜ</string>
     <string name="timer_3">HẸN GIỜ 3s</string>
     <string name="timer_10">HẸN GIỜ 10s</string>

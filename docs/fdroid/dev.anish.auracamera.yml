@@ -31,12 +31,15 @@ Description: |
   stabilization and HDR controls; and advanced processing settings for
   sharpening, denoising, distortion and chromatic aberration.
 
+  A Pro controls panel adds exposure compensation, white balance presets,
+  manual ISO, shutter speed and focus sliders, and a live luminance histogram.
+
   Video recording continues when you switch to another app or lock the screen.
   A camera and microphone foreground service keeps the session visible with an
   ongoing notification and a Stop action.
 
-  Aura Camera contains no ads, no analytics, no tracking and no internet
-  permission. It is free software under the Apache License 2.0.
+  Aura Camera contains no ads, no analytics, no tracking and no internet or
+  network-state permission. It is free software under the Apache License 2.0.
 
 RepoType: git
 Repo: https://github.com/Avithegod2010/aura-camera.git

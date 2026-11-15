@@ -15,7 +15,6 @@
     <string name="image_view_description">پیش‌نمایش تصویر</string>
     <string name="pro_button_description">تنظیمات پیشرفته</string>
     <string name="shutter_button_description">شاتر</string>
-    <string name="video_recording_state_button_description">توقف/ادامه ضبط ویدیو</string>
     <string name="timer_off">زمانبندی خاموش</string>
     <string name="timer_3">زمانبندی ۳ ثانیه</string>
     <string name="timer_10">زمانبندی ۱۰ ثانیه</string>

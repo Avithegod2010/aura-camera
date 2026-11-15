@@ -15,7 +15,6 @@
     <string name="image_view_description">Billedeksempel</string>
     <string name="pro_button_description">Pro indstillinger</string>
     <string name="shutter_button_description">Udløser</string>
-    <string name="video_recording_state_button_description">Pause/genoptag videooptagelse</string>
     <string name="timer_off">NEDTÆLLING FRA</string>
     <string name="timer_3">TIMER 3s</string>
     <string name="timer_10">TIMER 10s</string>
