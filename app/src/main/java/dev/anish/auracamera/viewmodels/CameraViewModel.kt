@@ -5,6 +5,7 @@
 
 package dev.anish.auracamera.viewmodels
 
+import android.annotation.SuppressLint
 import android.animation.ValueAnimator
 import android.app.Application
 import android.content.Intent
@@ -1101,6 +1102,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         )
     }
 
+    @SuppressLint("RestrictedApi") // CameraX has no public constructor for an already-saved URI.
     fun takePhoto() {
         // Bail out if a photo is already being taken
         if (cameraState.value == CameraState.TAKING_PHOTO) {

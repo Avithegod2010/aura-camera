@@ -19,6 +19,7 @@ import androidx.annotation.CallSuper
 import androidx.annotation.XmlRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
@@ -52,6 +53,8 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
 
         // Enable edge-to-edge
         enableEdgeToEdge()
+        WindowCompat.getInsetsController(window, window.decorView)
+            .isAppearanceLightNavigationBars = false
 
         if (savedInstanceState == null) {
             supportFragmentManager

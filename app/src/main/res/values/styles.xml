@@ -3,14 +3,13 @@
      SPDX-FileCopyrightText: Aura Camera contributors
      SPDX-License-Identifier: Apache-2.0
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Bottom sheet -->
     <style name="Theme.Aura.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Aura.BottomSheet</item>
         <item name="android:statusBarColor">@color/pixel_surface</item>
         <item name="android:navigationBarColor">@color/pixel_surface</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
         <item name="colorPrimary">@color/pixel_accent_light</item>
         <item name="colorOnPrimary">@color/pixel_on_primary</item>
         <item name="colorSurface">@color/pixel_surface</item>
@@ -64,7 +63,8 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">12dp</item>
         <item name="android:background">@drawable/bg_settings_card</item>
-        <item name="android:clipToOutline">true</item>
+        <!-- Visual-only: ignored below API 31; the S26 target supports it. -->
+        <item name="android:clipToOutline" tools:targetApi="s">true</item>
         <item name="android:orientation">vertical</item>
         <item name="android:paddingVertical">4dp</item>
     </style>

@@ -37,8 +37,9 @@ class PersistentPreviewSurface(
     private var surfaceTexture: SurfaceTexture? = null
     private var controller: CameraController? = null
     private var provider: Preview.SurfaceProvider? = null
-    private var attachedWidth = 0
-    private var attachedHeight = 0
+    private var viewPortAspectRatio = Rational(3, 4)
+    private var attachedAspectWidth = 0
+    private var attachedAspectHeight = 0
     private var attachedRotation = -1
     private var firstFrame = false
 
@@ -61,10 +62,22 @@ class PersistentPreviewSurface(
     fun attach(controller: CameraController, force: Boolean = false) {
         this.controller = controller
         if (force) {
-            attachedWidth = 0
-            attachedHeight = 0
+            attachedAspectWidth = 0
+            attachedAspectHeight = 0
             attachedRotation = -1
         }
+        attachIfReady()
+    }
+
+    fun setAspectRatio(aspectRatio: Rational) {
+        if (viewPortAspectRatio == aspectRatio) {
+            return
+        }
+
+        viewPortAspectRatio = aspectRatio
+        attachedAspectWidth = 0
+        attachedAspectHeight = 0
+        attachedRotation = -1
         attachIfReady()
     }
 
@@ -136,14 +149,10 @@ class PersistentPreviewSurface(
         val provider = provider ?: return
         val attach = attachPreviewSurface ?: return
 
-        val width = textureView.width
-        val height = textureView.height
-        if (width <= 0 || height <= 0) {
-            return
-        }
-
         val rotation = textureView.display?.rotation ?: Surface.ROTATION_0
-        if (width == attachedWidth && height == attachedHeight &&
+        val aspectWidth = viewPortAspectRatio.numerator
+        val aspectHeight = viewPortAspectRatio.denominator
+        if (aspectWidth == attachedAspectWidth && aspectHeight == attachedAspectHeight &&
             rotation == attachedRotation
         ) {
             return
@@ -153,10 +162,10 @@ class PersistentPreviewSurface(
             attach.invoke(
                 controller,
                 provider,
-                ViewPort.Builder(Rational(width, height), rotation).build(),
+                ViewPort.Builder(viewPortAspectRatio, rotation).build(),
             )
-            attachedWidth = width
-            attachedHeight = height
+            attachedAspectWidth = aspectWidth
+            attachedAspectHeight = aspectHeight
             attachedRotation = rotation
         } catch (exception: Throwable) {
             Log.w(LOG_TAG, "Unable to attach persistent preview surface", exception)

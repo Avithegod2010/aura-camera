@@ -27,6 +27,7 @@ import android.os.Message
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
+import android.util.Rational
 import android.view.GestureDetector
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -43,6 +44,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.camera2.interop.CaptureRequestOptions
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.core.AspectRatio
 import androidx.camera.core.ExperimentalZeroShutterLag
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.MirrorMode
@@ -79,6 +81,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -122,6 +126,7 @@ import dev.anish.auracamera.ui.dialogs.QrBottomSheetDialog
 import dev.anish.auracamera.ui.dialogs.CameraSettingsSheet
 import dev.anish.auracamera.ui.dialogs.ProControlsSheet
 import dev.anish.auracamera.ui.CameraStyle
+import dev.anish.auracamera.ui.ViewfinderAspectRatioResolver
 import dev.anish.auracamera.ui.views.CameraModeSelectorLayout
 import dev.anish.auracamera.ui.views.CapturePreviewLayout
 import dev.anish.auracamera.ui.views.CountDownView
@@ -846,6 +851,20 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     cameraConfiguration.camera.supportedExtensionModes
                 )
                 bindCameraUseCases(cameraConfiguration)
+            }
+        }
+
+        launch {
+            combine(
+                viewModel.photoAspectRatio,
+                viewModel.cameraMode,
+            ) { photoAspectRatio, cameraMode ->
+                ViewfinderAspectRatioResolver.resolve(cameraMode, photoAspectRatio)
+            }.distinctUntilChanged().collectLatest { aspect ->
+                viewFinder.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                    dimensionRatio = aspect.layoutRatio
+                }
+                persistentPreview.setAspectRatio(Rational(aspect.width, aspect.height))
             }
         }
 

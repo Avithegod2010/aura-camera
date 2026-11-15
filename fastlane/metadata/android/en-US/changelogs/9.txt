@@ -1,0 +1,8 @@
+Aspect-correct 4:3/16:9 stills plus a CI and unit-test foundation.
+
+- The viewfinder now switches between a portrait 3:4 and 9:16 box to match the selected photo aspect ratio.
+- CameraX's use-case viewport and ImageCapture resolution selector now share the same ratio, so 4:3 stills are no longer cropped to ~19.5:9.
+- Video preview is always 16:9 regardless of the photo aspect setting.
+- Added 17 JUnit tests covering aspect-ratio resolution, Pixel look LUTs, time formatting, gesture mapping and range mapping.
+- Added GitHub Actions CI for unit tests, lint and debug APK builds.
+- Fixed lint errors in the navigation-bar theme attributes and the restricted CameraX output-file workaround.

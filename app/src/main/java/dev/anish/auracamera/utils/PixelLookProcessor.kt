@@ -51,7 +51,7 @@ object PixelLookProcessor {
     private val greenLut = buildLut(redGain = 0.999f)
     private val blueLut = buildLut(redGain = 0.984f)
 
-    private fun buildLut(redGain: Float): IntArray = IntArray(256) { value ->
+    internal fun buildLut(redGain: Float): IntArray = IntArray(256) { value ->
         val input = value / 255f
 
         // Smoothstep-based S-curve, mixed with the original so the grade stays

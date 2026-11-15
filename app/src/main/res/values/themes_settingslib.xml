@@ -11,7 +11,6 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
         <item name="colorPrimary">@color/pixel_accent_light</item>
         <item name="colorOnPrimary">@color/pixel_on_primary</item>
         <item name="colorPrimaryContainer">@color/pixel_accent</item>

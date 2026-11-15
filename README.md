@@ -8,7 +8,7 @@ processing on Samsung Exynos hardware.
 
 ## Status
 
-**0.6.1 - background video frames fixed.**
+**0.7.0 - aspect-correct 4:3 stills and CI.**
 
 Tested on a Samsung Galaxy S26 base model:
 
@@ -24,7 +24,7 @@ Tested on a Samsung Galaxy S26 base model:
 ## Implemented in this build
 
 - Pixel-style dark camera UI:
-  - full-bleed viewfinder with floating controls over the preview
+  - aspect-correct viewfinder (4:3 or 16:9) with floating controls over the preview
   - top and bottom gradient scrims for legibility over bright scenes
   - white Pixel-style shutter with inner ring and press animation
   - horizontally scrollable mode carousel: `Photo`, `Video`, `Portrait`,
@@ -146,6 +146,16 @@ On a low-memory Windows machine, `gradle.properties` is tuned for an 8 GB system
 (1 GB Gradle heap, 2 workers). Increase `org.gradle.jvmargs` if your machine has
 more RAM.
 
+Quality checks:
+
+```powershell
+$env:JAVA_HOME = "E:\Dev\jdk\jdk-17.0.20+8"
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+```
+
+GitHub Actions runs the unit tests, lint and a debug APK build on every push and
+pull request.
+
 ## Project layout
 
 - `app/src/main/java/dev/anish/auracamera/` — app source
@@ -168,14 +178,13 @@ more RAM.
   colour/tone grade on top of the device's JPEG processing.
 - Pro controls currently expose exposure compensation and white balance only.
   Manual ISO, shutter, focus and histogram are not implemented yet.
+- The 4:3/16:9 viewfinder and still-capture fix is covered by unit tests,
+  but the actual saved photo resolution still needs on-device verification.
 - Background recording stops if Aura Camera is swiped away from Recents or
   force-stopped. Continuing after task removal would require the camera session
   to live entirely in the recording service.
 - Android requires an ongoing foreground-service notification while recording;
   the camera and microphone privacy indicators remain visible in the background.
-- The full-bleed viewfinder means stills are currently cropped to the
-  viewfinder aspect ratio (about 19.5:9) even when 4:3 is selected. Fixing this
-  needs a viewport-aware preview/scaling pass and is deferred.
 - The visual rotation compensation rotates the icon controls, zoom capsule and
   sliders, but not the full-width mode carousel. Holding the phone sideways can
   therefore look inconsistent; portrait use is unaffected.
