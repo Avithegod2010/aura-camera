@@ -120,8 +120,8 @@ class LensSelectorLayout @JvmOverloads constructor(
     private fun inflateButton(): Button {
         val button = layoutInflater.inflate(R.layout.lens_selector_button, this, false) as Button
         return button.apply {
-            layoutParams = LayoutParams(56.px, 36.px).apply {
-                setMargins(4)
+            layoutParams = LayoutParams(56.px, 48.px).apply {
+                setMargins(2.px)
             }
         }
     }
@@ -160,6 +160,10 @@ class LensSelectorLayout @JvmOverloads constructor(
         button.isSelected = currentCamera
         val formattedZoomRatio = formatZoomRatio(buttonToApproximateZoomRatio[button]!!)
         button.text = "${formattedZoomRatio}×"
+        button.contentDescription = context.getString(
+            R.string.lens_button_description,
+            formattedZoomRatio,
+        )
         button.rotation = screenRotation.compensationValue.toFloat()
     }
 

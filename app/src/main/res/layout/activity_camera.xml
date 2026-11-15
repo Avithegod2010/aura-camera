@@ -18,6 +18,7 @@
         android:id="@+id/viewFinder"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:contentDescription="@string/camera_preview_description"
         android:soundEffectsEnabled="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="3:4"
@@ -30,6 +31,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@android:color/black"
+        android:importantForAccessibility="no"
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
         app:layout_constraintEnd_toEndOf="@+id/viewFinder"
@@ -60,6 +62,7 @@
         android:id="@+id/viewFinderFocus"
         android:layout_width="75dp"
         android:layout_height="75dp"
+        android:importantForAccessibility="no"
         android:src="@drawable/camera_focus_circle"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
@@ -72,6 +75,7 @@
         android:id="@+id/gridView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:importantForAccessibility="no"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
         app:layout_constraintEnd_toEndOf="@+id/viewFinder"
         app:layout_constraintStart_toStartOf="@+id/viewFinder"
@@ -81,6 +85,7 @@
         android:id="@+id/levelerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:importantForAccessibility="no"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
         app:layout_constraintEnd_toEndOf="@+id/viewFinder"
         app:layout_constraintStart_toStartOf="@+id/viewFinder"
@@ -102,6 +107,7 @@
         android:id="@+id/countDownView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:importantForAccessibility="no"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
         app:layout_constraintEnd_toEndOf="@+id/viewFinder"
@@ -113,7 +119,7 @@
         android:layout_width="240dp"
         android:layout_height="240dp"
         android:alpha="0.9"
-        android:contentDescription="@string/camera_scan_qr"
+        android:importantForAccessibility="no"
         android:src="@drawable/scan_frame"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
@@ -124,8 +130,10 @@
     <dev.anish.auracamera.ui.views.HorizontalSlider
         android:id="@+id/zoomLevel"
         android:layout_width="280dp"
-        android:layout_height="32dp"
-        android:layout_marginBottom="10dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="4dp"
+        android:contentDescription="@string/zoom_slider_description"
+        android:layoutDirection="ltr"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/secondaryBottomBarLayout"
         app:layout_constraintEnd_toEndOf="parent"
@@ -137,9 +145,11 @@
 
     <dev.anish.auracamera.ui.views.VerticalSlider
         android:id="@+id/exposureLevel"
-        android:layout_width="32dp"
+        android:layout_width="48dp"
         android:layout_height="250dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@string/exposure_slider_description"
+        android:layoutDirection="ltr"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
         app:layout_constraintEnd_toEndOf="parent"
@@ -160,6 +170,7 @@
         android:layout_height="56dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
+        android:layoutDirection="ltr"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -199,6 +210,7 @@
             android:layout_height="32dp"
             android:background="@drawable/bg_recording_pill"
             android:gravity="center_vertical"
+            android:importantForAccessibility="yes"
             android:orientation="horizontal"
             android:paddingHorizontal="12dp"
             android:visibility="gone"
@@ -210,7 +222,8 @@
             <View
                 android:layout_width="8dp"
                 android:layout_height="8dp"
-                android:background="@drawable/bg_recording_dot" />
+                android:background="@drawable/bg_recording_dot"
+                android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/recordingDuration"
@@ -218,6 +231,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:textColor="@color/pixel_text_primary"
                 android:textSize="13sp"
                 tools:text="00:12" />
@@ -226,7 +240,7 @@
         <TextView
             android:id="@+id/proButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="4dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
@@ -262,6 +276,7 @@
         android:id="@+id/secondaryBottomBarLayout"
         android:layout_width="0dp"
         android:layout_height="60dp"
+        android:layoutDirection="ltr"
         app:layout_constraintBottom_toTopOf="@+id/primaryBarLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -299,6 +314,7 @@
         android:id="@+id/primaryBarLayout"
         android:layout_width="0dp"
         android:layout_height="120dp"
+        android:layoutDirection="ltr"
         app:layout_constraintBottom_toTopOf="@+id/cameraModeSelectorLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -321,6 +337,8 @@
             android:layout_width="56dp"
             android:layout_height="56dp"
             android:layout_marginStart="28dp"
+            android:contentDescription="@string/gallery_button_description"
+            android:focusable="true"
             app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
             app:cardCornerRadius="28dp"
             app:cardElevation="0dp"
@@ -336,7 +354,7 @@
                     android:id="@+id/galleryButtonIconImageView"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="@string/gallery_button_description"
+                    android:importantForAccessibility="no"
                     android:scaleX="0.50"
                     android:scaleY="0.50"
                     app:tint="@color/pixel_text_primary" />
@@ -345,7 +363,7 @@
                     android:id="@+id/galleryButtonPreviewImageView"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="@string/gallery_button_description"
+                    android:importantForAccessibility="no"
                     android:scaleType="centerCrop"
                     android:visibility="gone" />
 
@@ -370,11 +388,11 @@
 
         <ImageButton
             android:id="@+id/videoRecordingStateButton"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_icon_button_tonal"
-            android:contentDescription="@string/video_recording_state_button_description"
-            android:padding="8dp"
+            android:contentDescription="@string/video_recording_state_button_pause"
+            android:padding="12dp"
             android:src="@drawable/avd_video_recording_pause"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -388,6 +406,7 @@
         android:id="@+id/cameraModeSelectorLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layoutDirection="ltr"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -412,6 +431,7 @@
         android:id="@+id/screenFlashView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:importantForAccessibility="no"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

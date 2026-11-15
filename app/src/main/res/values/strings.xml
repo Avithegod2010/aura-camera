@@ -48,6 +48,14 @@
     <string name="white_balance_fluorescent">Fluorescent</string>
     <string name="shutter_button_description">Shutter</string>
     <string name="video_recording_state_button_description">Pause/resume video recording</string>
+    <string name="video_recording_state_button_pause">Pause video recording</string>
+    <string name="video_recording_state_button_resume">Resume video recording</string>
+    <string name="camera_preview_description">Camera preview</string>
+    <string name="recording_indicator_description">Recording, <xliff:g example="00:12" id="duration">%1$s</xliff:g></string>
+    <string name="zoom_slider_description">Zoom</string>
+    <string name="exposure_slider_description">Exposure compensation</string>
+    <string name="pro_exposure_slider_description">Exposure compensation</string>
+    <string name="lens_button_description">Select <xliff:g example="2" id="zoom">%1$s</xliff:g>× lens</string>
 
     <!-- Secondary button text -->
     <string name="timer_off">Off</string>

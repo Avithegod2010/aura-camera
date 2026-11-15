@@ -10,18 +10,23 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
 import dev.anish.auracamera.ext.mapToRange
+import dev.anish.auracamera.ext.px
 
 class HorizontalSlider @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : Slider(context, attrs) {
-    override fun track(): RectF {
-        val trackHeight = height / 5
+    private val drawHeight: Float
+        get() = height.toFloat().coerceAtMost(32.px.toFloat())
 
-        val left = height / 2f
+    override fun track(): RectF {
+        val trackHeight = (drawHeight / 5f).coerceAtLeast(1f)
+        val centerY = height / 2f
+
+        val left = drawHeight / 2f
         val right = width - left
 
-        val top = (height - trackHeight) / 2f
-        val bottom = height - top
+        val top = centerY - trackHeight / 2f
+        val bottom = centerY + trackHeight / 2f
 
         return RectF(left, top, right, bottom)
     }
@@ -38,7 +43,7 @@ class HorizontalSlider @JvmOverloads constructor(
         }
         val cy = height / 2f
 
-        return Triple(cx, cy, height / 2.15f)
+        return Triple(cx, cy, drawHeight / 2.15f)
     }
 
     @Suppress("ClickableViewAccessibility")
@@ -55,6 +60,10 @@ class HorizontalSlider @JvmOverloads constructor(
             MotionEvent.ACTION_UP -> {
                 progress = event.x.coerceIn(0f, width.toFloat()) / width
                 onProgressChangedByUser?.invoke(progress)
+
+                if (event.action == MotionEvent.ACTION_UP) {
+                    performClick()
+                }
             }
         }
 

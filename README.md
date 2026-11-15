@@ -8,7 +8,7 @@ processing on Samsung Exynos hardware.
 
 ## Status
 
-**0.7.0 - aspect-correct 4:3 stills and CI.**
+**0.8.0 - release scaffolding, accessibility and localization.**
 
 Tested on a Samsung Galaxy S26 base model:
 
@@ -90,6 +90,30 @@ Tested on a Samsung Galaxy S26 base model:
   - Ultra HDR is off by default so the grade applies; enabling it keeps the
     original HDR photograph but skips the grade
 - Camera intents and default-camera role support inherited from Aperture.
+- Accessibility:
+  - TalkBack descriptions for the preview, recording timer, pause/resume and
+    lens buttons
+  - decorative focus ring, grid, leveler, scan frame, countdown and screen-flash
+    views hidden from accessibility
+  - one gallery-card description instead of three duplicate nodes
+  - 48dp touch targets for mode, lens, close, Pro and pause/resume controls
+  - custom zoom and exposure sliders expose range, state and scroll/set-progress
+    accessibility actions
+  - dynamic "Pause video recording" / "Resume video recording" labels
+- Localization and RTL:
+  - new quick-settings, Pro, accessibility and background-recording strings
+    translated into German, Spanish, French, Italian, Portuguese (Brazil),
+    Japanese, Korean, Simplified Chinese and Russian
+  - remaining locales fall back to English
+  - camera controls stay left-to-right in RTL locales; the settings chevron is
+    auto-mirrored
+- Release scaffolding:
+  - optional release signing from `keystore.properties` or `AURA_*` environment
+    variables, with an unsigned fallback for F-Droid
+  - tag/manual release workflow that builds and uploads the unsigned release APK
+  - F-Droid metadata sample and release checklist under `docs/`
+  - removed the Media3-contributed `ACCESS_NETWORK_STATE` permission, so the
+    release manifest has no internet or network-state permission
 - Adaptive launcher icon (Aura Camera).
 
 ## Not yet implemented
@@ -107,8 +131,9 @@ These are the next milestones, in order:
 4. **Settings parity** — Camera Assistant equivalents: auto lens switching,
    quick-tap shutter, focus priority, picture softening, timer multi-photo,
    dim screen while recording.
-5. **Release packaging** — release signing, reproducible F-Droid build,
-   IzzyOnDroid listing and screenshots.
+5. **Store listings and release polish** — capture screenshots, make the
+   repository public, submit to F-Droid and IzzyOnDroid, verify the reproducible
+   build and decide on the final package ID.
 
 ## Build
 
@@ -142,6 +167,19 @@ Package names:
 The debug build grants no permissions automatically; grant camera, microphone
 and location when prompted.
 
+Release builds are unsigned unless a keystore is configured. Copy
+`keystore.properties.example` to `keystore.properties`, or set
+`AURA_KEYSTORE_PATH`, `AURA_KEYSTORE_PASSWORD`, `AURA_KEY_ALIAS` and
+`AURA_KEY_PASSWORD`:
+
+```powershell
+$env:JAVA_HOME = "E:\Dev\jdk\jdk-17.0.20+8"
+.\gradlew.bat :app:assembleRelease
+```
+
+See [docs/RELEASE.md](docs/RELEASE.md) for keystore creation, signature
+verification, F-Droid metadata and the release checklist.
+
 On a low-memory Windows machine, `gradle.properties` is tuned for an 8 GB system
 (1 GB Gradle heap, 2 workers). Increase `org.gradle.jvmargs` if your machine has
 more RAM.
@@ -151,16 +189,20 @@ Quality checks:
 ```powershell
 $env:JAVA_HOME = "E:\Dev\jdk\jdk-17.0.20+8"
 .\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+# Optional R8 release smoke build; unsigned without a keystore.
+.\gradlew.bat :app:assembleRelease
 ```
 
 GitHub Actions runs the unit tests, lint and a debug APK build on every push and
-pull request.
+pull request. The release workflow builds the unsigned APK on `v*` tags and
+manual dispatch.
 
 ## Project layout
 
 - `app/src/main/java/dev/anish/auracamera/` — app source
 - `app/src/main/res/` — layouts, drawables, themes and translations
 - `app/src/main/java/dev/anish/auracamera/utils/Haptics.kt` — haptic vocabulary
+- `docs/` — release, signing and F-Droid notes
 - `fastlane/` — F-Droid/IzzyOnDroid metadata
 
 ## Known issues
@@ -180,6 +222,15 @@ pull request.
   Manual ISO, shutter, focus and histogram are not implemented yet.
 - The 4:3/16:9 viewfinder and still-capture fix is covered by unit tests,
   but the actual saved photo resolution still needs on-device verification.
+- The accessibility pass (TalkBack focus order, slider actions and 48dp targets)
+  and RTL layout need an on-device check with TalkBack enabled.
+- The new strings are translated into nine major locales; the other locales fall
+  back to English until translations arrive.
+- The R8 release build is not yet installed or exercised on the phone.
+- F-Droid and IzzyOnDroid listings need the repository to be public, screenshots
+  and a feature graphic. The screenshots are pending the physical phone.
+- The package ID is still `dev.anish.auracamera`; decide on the final ID before
+  the first public release.
 - Background recording stops if Aura Camera is swiped away from Recents or
   force-stopped. Continuing after task removal would require the camera session
   to live entirely in the recording service.

@@ -15,8 +15,12 @@ import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
+import android.os.Bundle
 import android.util.AttributeSet
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import dev.anish.auracamera.R
 import dev.anish.auracamera.ext.px
 import dev.anish.auracamera.models.Rotation
@@ -65,6 +69,9 @@ abstract class Slider @JvmOverloads constructor(
     var steps = 0
 
     init {
+        isFocusable = true
+        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+
         context.obtainStyledAttributes(attrs, R.styleable.Slider, 0, 0).apply {
             try {
                 if (getBoolean(R.styleable.Slider_trackColorGradient, false)) {
@@ -101,6 +108,57 @@ abstract class Slider @JvmOverloads constructor(
 
         drawTrack(canvas)
         drawThumb(canvas)
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(info)
+
+        info.className = "android.widget.SeekBar"
+        info.rangeInfo = AccessibilityNodeInfo.RangeInfo.obtain(
+            AccessibilityNodeInfo.RangeInfo.RANGE_TYPE_FLOAT,
+            0f,
+            1f,
+            progress,
+        )
+        AccessibilityNodeInfoCompat.wrap(info).stateDescription = textFormatter(progress)
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS)
+    }
+
+    override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {
+        if (!isEnabled) {
+            return false
+        }
+
+        val step = SliderAccessibility.stepSize(steps, ACCESSIBILITY_STEP)
+        val requestedProgress = when (action) {
+            AccessibilityNodeInfo.ACTION_SCROLL_FORWARD ->
+                SliderAccessibility.adjustedProgress(progress, step, forward = true)
+
+            AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD ->
+                SliderAccessibility.adjustedProgress(progress, step, forward = false)
+
+            AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id -> arguments?.getFloat(
+                AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE
+            )?.coerceIn(0f, 1f)
+
+            else -> null
+        } ?: return super.performAccessibilityAction(action, arguments)
+
+        if (requestedProgress == progress) {
+            return true
+        }
+
+        progress = requestedProgress
+        onProgressChangedByUser?.invoke(progress)
+        sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED)
+        return true
     }
 
     abstract fun track(): RectF
@@ -156,3 +214,13 @@ abstract class Slider @JvmOverloads constructor(
         canvas.restore()
     }
 }
+
+internal object SliderAccessibility {
+    fun stepSize(steps: Int, fallback: Float): Float =
+        if (steps > 0) 1f / steps else fallback
+
+    fun adjustedProgress(progress: Float, step: Float, forward: Boolean): Float =
+        (progress + if (forward) step else -step).coerceIn(0f, 1f)
+}
+
+private const val ACCESSIBILITY_STEP = 0.05f

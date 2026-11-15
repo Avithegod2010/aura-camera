@@ -24,7 +24,8 @@
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="4dp"
-            android:background="@drawable/bg_sheet_handle" />
+            android:background="@drawable/bg_sheet_handle"
+            android:importantForAccessibility="no" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -44,11 +45,11 @@
 
             <ImageButton
                 android:id="@+id/sheetCloseButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/camera_close"
-                android:padding="8dp"
+                android:padding="12dp"
                 android:src="@drawable/ic_close"
                 app:tint="@color/pixel_text_primary" />
         </LinearLayout>

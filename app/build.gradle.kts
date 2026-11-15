@@ -4,11 +4,37 @@
  */
 
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.io.FileInputStream
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
 }
+
+// Release signing is optional: F-Droid builds Aura Camera from source and signs
+// with its own key, while local maintainers can supply a keystore through
+// keystore.properties (gitignored) or AURA_* environment variables.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.isFile) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+}
+
+fun releaseSigningValue(property: String, environment: String): String? =
+    keystoreProperties.getProperty(property)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(environment)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = releaseSigningValue("storeFile", "AURA_KEYSTORE_PATH")
+val releaseStorePassword = releaseSigningValue("storePassword", "AURA_KEYSTORE_PASSWORD")
+val releaseKeyAlias = releaseSigningValue("keyAlias", "AURA_KEY_ALIAS")
+val releaseKeyPassword = releaseSigningValue("keyPassword", "AURA_KEY_PASSWORD")
+val hasReleaseSigning = listOf(
+    releaseStoreFile,
+    releaseStorePassword,
+    releaseKeyAlias,
+    releaseKeyPassword,
+).all { it != null }
 
 android {
     namespace = "dev.anish.auracamera"
@@ -18,8 +44,19 @@ android {
         applicationId = "dev.anish.auracamera"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.7.0"
+        versionCode = 10
+        versionName = "0.8.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
@@ -29,6 +66,10 @@ android {
 
             // Enables resource shrinking.
             isShrinkResources = true
+
+            // Unsigned when no release keystore is configured, which is what
+            // F-Droid and reproducible-build workflows expect.
+            signingConfig = signingConfigs.findByName("release")
 
             // Includes the default ProGuard rules files.
             setProguardFiles(

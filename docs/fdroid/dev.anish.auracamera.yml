@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: Aura Camera contributors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Sample F-Droid build metadata for Aura Camera.
+#
+# Copy this file to fdroiddata/metadata/dev.anish.auracamera.yml, update the
+# current version fields, and open a merge request against fdroiddata.
+#
+# The repository must be public before submission. F-Droid builds from source
+# and signs the resulting APK with its own key.
+
+Categories:
+  - Multimedia
+
+License: Apache-2.0
+
+AuthorName: Aura Camera contributors
+
+SourceCode: https://github.com/Avithegod2010/aura-camera
+IssueTracker: https://github.com/Avithegod2010/aura-camera/issues
+
+Summary: Pixel-inspired camera with Material You controls
+Description: |
+  Aura Camera is a Pixel-inspired camera for Android, built on the open-source
+  LineageOS Aperture camera stack.
+
+  It pairs a dark Pixel-style interface with a broad set of camera controls:
+  Photo, Video, Portrait, Night and Scan modes; CameraX vendor extensions for
+  Auto, HDR, Night, Bokeh and Face Retouch; a logical zoom and lens capsule; RAW
+  and Ultra HDR options where supported; video resolution, frame rate,
+  stabilization and HDR controls; and advanced processing settings for
+  sharpening, denoising, distortion and chromatic aberration.
+
+  Video recording continues when you switch to another app or lock the screen.
+  A camera and microphone foreground service keeps the session visible with an
+  ongoing notification and a Stop action.
+
+  Aura Camera contains no ads, no analytics, no tracking and no internet
+  permission. It is free software under the Apache License 2.0.
+
+RepoType: git
+Repo: https://github.com/Avithegod2010/aura-camera.git
+
+Builds:
+  - versionName: 0.8.0
+    versionCode: 10
+    commit: v0.8.0
+    gradle:
+      - yes
+    maven: https://raw.githubusercontent.com/lineage-next/camerax-aperture/55b687c1232294e908ef6f46e004a58e57a0e63d/.m2
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.8.0
+CurrentVersionCode: 10

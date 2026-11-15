@@ -1043,6 +1043,17 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 // Recording indicator
                 recordingIndicator.isVisible = cameraState.isRecordingVideo
 
+                // Keep the pause/resume label correct after process recreation
+                // or when the sheet is reopened while recording is paused.
+                videoRecordingStateButton.contentDescription = getString(
+                    when (cameraState) {
+                        CameraState.RECORDING_VIDEO_PAUSED ->
+                            R.string.video_recording_state_button_resume
+
+                        else -> R.string.video_recording_state_button_pause
+                    }
+                )
+
                 lensSelectorLayout.setCameraState(cameraState)
 
                 // Update primary bar buttons
@@ -1306,8 +1317,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         launch {
             viewModel.videoRecordingDuration.collectLatest { videoRecordingDuration ->
+                val formattedDuration = TimeUtils.convertNanosToString(videoRecordingDuration)
                 cameraModeSelectorLayout.setVideoRecordingDuration(videoRecordingDuration)
-                recordingDuration.text = TimeUtils.convertNanosToString(videoRecordingDuration)
+                recordingDuration.text = formattedDuration
+                recordingIndicator.contentDescription = getString(
+                    R.string.recording_indicator_description,
+                    formattedDuration,
+                )
             }
         }
 
@@ -1436,6 +1452,17 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         val drawable = ContextCompat.getDrawable(
             this, animation.resourceId
         ) as AnimatedVectorDrawable
+
+        // Keep the accessibility label in sync with the action the button will
+        // perform next: pause while recording, resume while paused.
+        videoRecordingStateButton.contentDescription = getString(
+            when (animation) {
+                VideoRecordingStateAnimation.ResumeToPause ->
+                    R.string.video_recording_state_button_resume
+
+                else -> R.string.video_recording_state_button_pause
+            }
+        )
 
         // Update current drawable
         videoRecordingStateButton.setImageDrawable(drawable)

@@ -1,0 +1,11 @@
+Release scaffolding, accessibility and localization.
+
+- Optional release signing from keystore.properties or AURA_* environment variables, with an unsigned fallback for F-Droid.
+- Added a tag/manual release workflow, F-Droid metadata sample and release checklist.
+- TalkBack descriptions for the camera preview, recording timer, pause/resume and lens buttons.
+- Decorative camera overlays are hidden from accessibility, and the gallery card exposes one description instead of three.
+- 48dp touch targets for mode, lens, close, Pro and pause/resume controls.
+- Zoom and exposure sliders expose range, state and set-progress accessibility actions.
+- New quick-settings, Pro, accessibility and background-recording strings translated into German, Spanish, French, Italian, Portuguese (Brazil), Japanese, Korean, Simplified Chinese and Russian.
+- Camera controls stay left-to-right in RTL locales; the settings chevron is auto-mirrored.
+- Added slider accessibility unit tests.

@@ -10,10 +10,14 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
 import dev.anish.auracamera.ext.mapToRange
+import dev.anish.auracamera.ext.px
 
 class VerticalSlider @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : Slider(context, attrs, defStyleAttr) {
+    private val drawWidth: Float
+        get() = width.toFloat().coerceAtMost(32.px.toFloat())
+
     @Suppress("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent?): Boolean {
         super.onTouchEvent(event)
@@ -28,6 +32,10 @@ class VerticalSlider @JvmOverloads constructor(
             MotionEvent.ACTION_UP -> {
                 progress = (height - event.y.coerceIn(0f, height.toFloat())) / height
                 onProgressChangedByUser?.invoke(progress)
+
+                if (event.action == MotionEvent.ACTION_UP) {
+                    performClick()
+                }
             }
         }
 
@@ -35,12 +43,13 @@ class VerticalSlider @JvmOverloads constructor(
     }
 
     override fun track(): RectF {
-        val trackWidth = width / 5
+        val trackWidth = (drawWidth / 5f).coerceAtLeast(1f)
 
-        val left = (width - trackWidth) / 2f
-        val right = left + trackWidth
+        val centerX = width / 2f
+        val left = centerX - trackWidth / 2f
+        val right = centerX + trackWidth / 2f
 
-        val top = width / 2f
+        val top = drawWidth / 2f
         val bottom = height - top
 
         return RectF(left, top, right, bottom)
@@ -58,6 +67,6 @@ class VerticalSlider @JvmOverloads constructor(
             (trackHeight - (trackHeight * progress)) + track.top
         }
 
-        return Triple(cx, cy, width / 2.15f)
+        return Triple(cx, cy, drawWidth / 2.15f)
     }
 }
