@@ -84,6 +84,169 @@
 
         <TextView
             style="@style/Widget.Aura.SectionLabel"
+            android:text="@string/pro_histogram_section" />
+
+        <dev.anish.auracamera.ui.views.HistogramView
+            android:id="@+id/proHistogramView"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_settings_card"
+            android:contentDescription="@string/pro_histogram_description"
+            android:importantForAccessibility="yes"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/proManualExposureSectionLabel"
+            style="@style/Widget.Aura.SectionLabel"
+            android:text="@string/pro_manual_exposure_section" />
+
+        <LinearLayout
+            android:id="@+id/proManualExposureCard"
+            style="@style/Widget.Aura.SettingsCard"
+            android:paddingHorizontal="16dp">
+
+            <LinearLayout style="@style/Widget.Aura.SettingsRow">
+
+                <TextView
+                    style="@style/Widget.Aura.SettingsRow.Title"
+                    android:text="@string/pro_manual_exposure" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/proManualExposureSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <TextView
+                    style="@style/Widget.Aura.SettingsRow.Title"
+                    android:text="@string/pro_manual_iso" />
+
+                <TextView
+                    android:id="@+id/proIsoValue"
+                    style="@style/Widget.Aura.SettingsRow.Value" />
+            </LinearLayout>
+
+            <dev.anish.auracamera.ui.views.HorizontalSlider
+                android:id="@+id/proIsoSlider"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:contentDescription="@string/pro_iso_slider_description"
+                android:layoutDirection="ltr"
+                app:thumbColor="@android:color/white"
+                app:thumbTextColor="@color/pixel_on_pill"
+                app:thumbTextSize="11dp"
+                app:trackColor="#4DFFFFFF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <TextView
+                    style="@style/Widget.Aura.SettingsRow.Title"
+                    android:text="@string/pro_manual_shutter" />
+
+                <TextView
+                    android:id="@+id/proShutterValue"
+                    style="@style/Widget.Aura.SettingsRow.Value" />
+            </LinearLayout>
+
+            <dev.anish.auracamera.ui.views.HorizontalSlider
+                android:id="@+id/proShutterSlider"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:contentDescription="@string/pro_shutter_slider_description"
+                android:layoutDirection="ltr"
+                app:thumbColor="@android:color/white"
+                app:thumbTextColor="@color/pixel_on_pill"
+                app:thumbTextSize="11dp"
+                app:trackColor="#4DFFFFFF" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/proManualExposureNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/pro_manual_exposure_note"
+            android:textColor="@color/pixel_text_tertiary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/proManualFocusSectionLabel"
+            style="@style/Widget.Aura.SectionLabel"
+            android:text="@string/pro_manual_focus_section" />
+
+        <LinearLayout
+            android:id="@+id/proManualFocusCard"
+            style="@style/Widget.Aura.SettingsCard"
+            android:paddingHorizontal="16dp">
+
+            <LinearLayout style="@style/Widget.Aura.SettingsRow">
+
+                <TextView
+                    style="@style/Widget.Aura.SettingsRow.Title"
+                    android:text="@string/pro_manual_focus" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/proManualFocusSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <TextView
+                    style="@style/Widget.Aura.SettingsRow.Title"
+                    android:text="@string/pro_manual_focus_distance" />
+
+                <TextView
+                    android:id="@+id/proFocusValue"
+                    style="@style/Widget.Aura.SettingsRow.Value" />
+            </LinearLayout>
+
+            <dev.anish.auracamera.ui.views.HorizontalSlider
+                android:id="@+id/proFocusSlider"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:contentDescription="@string/pro_focus_slider_description"
+                android:layoutDirection="ltr"
+                app:thumbColor="@android:color/white"
+                app:thumbTextColor="@color/pixel_on_pill"
+                app:thumbTextSize="11dp"
+                app:trackColor="#4DFFFFFF" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/proManualFocusNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/pro_manual_focus_note"
+            android:textColor="@color/pixel_text_tertiary"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/Widget.Aura.SectionLabel"
             android:text="@string/pro_white_balance_section" />
 
         <LinearLayout

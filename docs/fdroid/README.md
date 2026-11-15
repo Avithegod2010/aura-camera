@@ -13,7 +13,7 @@ F-Droid repository.
 1. Make the GitHub repository public.
 2. Confirm the history and working tree contain no keystores, passwords or
    personal data.
-3. Create and push a signed tag for the release, for example `v0.8.0`.
+3. Create and push a signed tag for the release, for example `v0.9.0`.
 4. Make sure `fastlane/metadata/android/en-US/` has the listing text and a
    changelog named after the `versionCode`.
 5. Capture phone screenshots and a feature graphic (see below).

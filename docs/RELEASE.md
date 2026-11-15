@@ -19,8 +19,8 @@ same source tree works for both paths.
 Update both values in `app/build.gradle.kts`:
 
 ```kotlin
-versionCode = 10
-versionName = "0.8.0"
+versionCode = 11
+versionName = "0.9.0"
 ```
 
 Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`. F-Droid and
@@ -102,7 +102,7 @@ repository. Before submitting:
 - make `https://github.com/Avithegod2010/aura-camera` public;
 - confirm the history and working tree contain no personal data, keystores or
   secrets;
-- create a signed tag such as `v0.8.0` at the release commit.
+- create a signed tag such as `v0.9.0` at the release commit.
 
 ### F-Droid metadata
 
@@ -151,7 +151,7 @@ Decide before submitting to F-Droid.
 - [ ] release APK installed and smoke-tested on a device
 - [ ] keystore and `keystore.properties` are not staged
 - [ ] repository contains no personal data or secrets
-- [ ] tag created and pushed (`git tag -s v0.8.0 && git push origin v0.8.0`)
+- [ ] tag created and pushed (`git tag -s v0.9.0 && git push origin v0.9.0`)
 - [ ] GitHub Release contains the APK and changelog
 - [ ] repository made public before F-Droid submission
 - [ ] screenshots captured before the store listing is considered complete

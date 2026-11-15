@@ -1,0 +1,9 @@
+Manual Pro controls and a hardened preview bridge.
+
+- Added manual ISO, shutter speed and focus to the Pro panel with Auto/Manual switches.
+- Added a live luminance histogram sampled from the camera preview.
+- Manual focus disables tap-to-focus; manual exposure disables auto exposure and flash.
+- Manual controls are hidden for camera-extension modes where Camera2 interop is not reliable.
+- Fixed the persistent preview bridge so the blurred preview is removed after every camera rebind, not only the first launch.
+- Hardened the preview SurfaceTexture swap, release and reflection-failure paths.
+- Added 14 unit tests for manual range math, histogram calculation and the preview frame gate.

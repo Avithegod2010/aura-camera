@@ -42,14 +42,14 @@ RepoType: git
 Repo: https://github.com/Avithegod2010/aura-camera.git
 
 Builds:
-  - versionName: 0.8.0
-    versionCode: 10
-    commit: v0.8.0
+  - versionName: 0.9.0
+    versionCode: 11
+    commit: v0.9.0
     gradle:
       - yes
     maven: https://raw.githubusercontent.com/lineage-next/camerax-aperture/55b687c1232294e908ef6f46e004a58e57a0e63d/.m2
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.8.0
-CurrentVersionCode: 10
+CurrentVersion: 0.9.0
+CurrentVersionCode: 11

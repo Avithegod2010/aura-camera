@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -57,6 +58,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import dev.anish.auracamera.ext.applicationContext
@@ -83,6 +85,8 @@ import dev.anish.auracamera.models.GridMode
 import dev.anish.auracamera.models.HardwareKey
 import dev.anish.auracamera.models.HotPixelMode
 import dev.anish.auracamera.models.IslandItem
+import dev.anish.auracamera.models.ManualControlRanges
+import dev.anish.auracamera.models.ManualControlState
 import dev.anish.auracamera.models.NoiseReductionMode
 import dev.anish.auracamera.models.PhotoOutputFormat
 import dev.anish.auracamera.models.Rotation
@@ -90,6 +94,7 @@ import dev.anish.auracamera.models.ShadingMode
 import dev.anish.auracamera.models.ThermalStatus
 import dev.anish.auracamera.models.TimerMode
 import dev.anish.auracamera.models.WhiteBalancePreset
+import dev.anish.auracamera.models.normalized
 import dev.anish.auracamera.qr.QrImageAnalyzer
 import dev.anish.auracamera.repositories.CameraRepository
 import dev.anish.auracamera.service.VideoRecordingService
@@ -613,6 +618,37 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             replay = 1
         )
 
+    /**
+     * Manual exposure and focus state for the Pro panel.
+     */
+    private val manualControlState = MutableStateFlow(ManualControlState.DEFAULT)
+    val manualControl = manualControlState.asStateFlow()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @androidx.annotation.OptIn(ExperimentalZeroShutterLag::class)
+    val manualControlRanges = cameraConfiguration
+        .mapLatest { cameraConfiguration ->
+            val camera = cameraConfiguration.camera
+            // CameraX vendor extensions and ZSL own the capture pipeline;
+            // overlaying manual AE/AF on top of them is not reliable.
+            val manualSupported =
+                cameraConfiguration.extensionMode == ExtensionMode.NONE &&
+                        (cameraConfiguration !is CameraConfiguration.Photo ||
+                                cameraConfiguration.photoCaptureMode !=
+                                ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG)
+            ManualControlRanges(
+                iso = camera.manualIsoRange.takeIf { manualSupported },
+                exposureTimeNanos = camera.manualExposureTimeRange.takeIf { manualSupported },
+                minimumFocusDistance = camera.minimumFocusDistance.takeIf { manualSupported },
+            )
+        }
+        .flowOn(Dispatchers.IO)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = ManualControlRanges(),
+        )
+
     val exposureCompensationRangeToLevel = combine(
         exposureCompensationLevel,
         exposureCompensationRange,
@@ -1009,6 +1045,32 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                     cameraController.cameraControl?.setExposureCompensationIndex(
                         exposureCompensationIndex
                     )
+                }
+            }
+
+            launch {
+                // Manual focus owns the lens; disable CameraX tap-to-focus so a
+                // tap cannot silently restore autofocus.
+                manualControlState.collectLatest { manualControl ->
+                    cameraController.isTapToFocusEnabled = !manualControl.focusEnabled
+                }
+            }
+
+            launch {
+                // Keep the manual state inside the current camera's ranges and
+                // turn it off when the selected camera does not support it.
+                manualControlRanges.collectLatest { ranges ->
+                    manualControlState.update { it.normalized(ranges) }
+                }
+            }
+
+            launch {
+                // Manual exposure/focus are photo-mode tools. Return to auto
+                // controls when the user switches to video or scan mode.
+                cameraMode.collectLatest { cameraMode ->
+                    if (cameraMode != CameraMode.PHOTO) {
+                        manualControlState.value = ManualControlState.DEFAULT
+                    }
                 }
             }
 
@@ -1770,6 +1832,89 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         }
 
         this.exposureCompensationLevel.value = exposureCompensationLevel
+    }
+
+    /**
+     * Enable or disable manual ISO and shutter speed.
+     *
+     * Camera2 requires both SENSOR_SENSITIVITY and SENSOR_EXPOSURE_TIME when
+     * CONTROL_AE_MODE is OFF, so they are exposed as one manual exposure switch.
+     */
+    fun setManualExposureEnabled(enabled: Boolean) {
+        if (!enabled) {
+            manualControlState.update { it.copy(exposureEnabled = false) }
+            return
+        }
+
+        val ranges = manualControlRanges.value
+        if (!ranges.supportsExposure) {
+            return
+        }
+
+        manualControlState.update { state ->
+            state.copy(
+                exposureEnabled = true,
+                iso = ranges.iso?.let { state.iso.coerceIn(it) } ?: state.iso,
+                exposureTimeNanos = ranges.exposureTimeNanos?.let {
+                    state.exposureTimeNanos.coerceIn(it)
+                } ?: state.exposureTimeNanos,
+            )
+        }
+    }
+
+    fun setManualIso(iso: Int) {
+        val range = manualControlRanges.value.iso ?: return
+        manualControlState.update { it.copy(iso = iso.coerceIn(range)) }
+    }
+
+    fun setManualExposureTime(exposureTimeNanos: Long) {
+        val range = manualControlRanges.value.exposureTimeNanos ?: return
+        manualControlState.update {
+            it.copy(exposureTimeNanos = exposureTimeNanos.coerceIn(range))
+        }
+    }
+
+    /**
+     * Enable or disable manual focus. Focus distance is in diopters, where 0 is
+     * infinity and LENS_INFO_MINIMUM_FOCUS_DISTANCE is the closest focus.
+     */
+    fun setManualFocusEnabled(enabled: Boolean) {
+        if (!enabled) {
+            manualControlState.update { it.copy(focusEnabled = false) }
+            return
+        }
+
+        val minimumFocusDistance = manualControlRanges.value.minimumFocusDistance
+        if (minimumFocusDistance == null || minimumFocusDistance <= 0f) {
+            return
+        }
+
+        manualControlState.update { state ->
+            state.copy(
+                focusEnabled = true,
+                focusDistanceDiopters = state.focusDistanceDiopters.coerceIn(
+                    0f,
+                    minimumFocusDistance,
+                ),
+            )
+        }
+    }
+
+    fun setManualFocusDistance(focusDistanceDiopters: Float) {
+        val minimumFocusDistance = manualControlRanges.value.minimumFocusDistance ?: return
+        manualControlState.update {
+            it.copy(
+                focusDistanceDiopters = focusDistanceDiopters.coerceIn(
+                    0f,
+                    minimumFocusDistance,
+                ),
+            )
+        }
+    }
+
+    fun resetManualControls() {
+        manualControlState.value = ManualControlState.DEFAULT
+            .normalized(manualControlRanges.value)
     }
 
     /**

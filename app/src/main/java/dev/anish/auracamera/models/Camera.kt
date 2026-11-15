@@ -70,6 +70,21 @@ class Camera private constructor(
     val exposureCompensationRange =
         cameraInfo.exposureState.exposureCompensationRange.toClosedRange<Int>()
 
+    /**
+     * Camera2 ranges for the manual Pro controls. Null means unsupported.
+     */
+    val manualIsoRange: IntRange? = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE
+    )?.let { it.lower..it.upper }
+
+    val manualExposureTimeRange: LongRange? = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE
+    )?.let { it.lower..it.upper }
+
+    val minimumFocusDistance: Float? = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE
+    )?.takeIf { it > 0f }
+
     val intrinsicZoomRatio = cameraInfo.intrinsicZoomRatio
 
     private val imageCaptureCapabilities = ImageCapture.getImageCaptureCapabilities(cameraInfo)

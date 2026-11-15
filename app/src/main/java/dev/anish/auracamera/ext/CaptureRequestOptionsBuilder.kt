@@ -15,6 +15,7 @@ import dev.anish.auracamera.models.DistortionCorrectionMode
 import dev.anish.auracamera.models.EdgeMode
 import dev.anish.auracamera.models.FrameRate
 import dev.anish.auracamera.models.HotPixelMode
+import dev.anish.auracamera.models.ManualControlState
 import dev.anish.auracamera.models.NoiseReductionMode
 import dev.anish.auracamera.models.ShadingMode
 import dev.anish.auracamera.models.VideoStabilizationMode
@@ -151,3 +152,46 @@ fun CaptureRequestOptions.Builder.setWhiteBalancePreset(
     CaptureRequest.CONTROL_AWB_MODE,
     preset?.camera2Mode,
 )
+
+/**
+ * Overlay manual exposure and focus on top of CameraX's request options.
+ *
+ * Disabled controls clear only the keys owned by this helper, so CameraX keeps
+ * its auto exposure, flash and tap-to-focus behaviour.
+ */
+@androidx.camera.camera2.interop.ExperimentalCamera2Interop
+fun CaptureRequestOptions.Builder.setManualControls(
+    manual: ManualControlState,
+): CaptureRequestOptions.Builder {
+    if (manual.exposureEnabled) {
+        setCaptureRequestOption(
+            CaptureRequest.CONTROL_AE_MODE,
+            CameraMetadata.CONTROL_AE_MODE_OFF,
+        )
+        setCaptureRequestOption(CaptureRequest.SENSOR_SENSITIVITY, manual.iso)
+        setCaptureRequestOption(
+            CaptureRequest.SENSOR_EXPOSURE_TIME,
+            manual.exposureTimeNanos,
+        )
+    } else {
+        clearCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE)
+        clearCaptureRequestOption(CaptureRequest.SENSOR_SENSITIVITY)
+        clearCaptureRequestOption(CaptureRequest.SENSOR_EXPOSURE_TIME)
+    }
+
+    if (manual.focusEnabled) {
+        setCaptureRequestOption(
+            CaptureRequest.CONTROL_AF_MODE,
+            CameraMetadata.CONTROL_AF_MODE_OFF,
+        )
+        setCaptureRequestOption(
+            CaptureRequest.LENS_FOCUS_DISTANCE,
+            manual.focusDistanceDiopters,
+        )
+    } else {
+        clearCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE)
+        clearCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE)
+    }
+
+    return this
+}

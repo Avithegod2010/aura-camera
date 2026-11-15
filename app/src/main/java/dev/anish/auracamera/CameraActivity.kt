@@ -96,6 +96,7 @@ import dev.anish.auracamera.ext.setDistortionCorrectionMode
 import dev.anish.auracamera.ext.setEdgeMode
 import dev.anish.auracamera.ext.setFrameRate
 import dev.anish.auracamera.ext.setHotPixelMode
+import dev.anish.auracamera.ext.setManualControls
 import dev.anish.auracamera.ext.setNoiseReductionMode
 import dev.anish.auracamera.ext.setPadding
 import dev.anish.auracamera.ext.setShadingMode
@@ -113,6 +114,7 @@ import dev.anish.auracamera.models.Event
 import dev.anish.auracamera.models.FlashMode
 import dev.anish.auracamera.models.GestureAction
 import dev.anish.auracamera.models.HardwareKey
+import dev.anish.auracamera.models.ManualControlState
 import dev.anish.auracamera.models.MediaType
 import dev.anish.auracamera.models.Permission
 import dev.anish.auracamera.models.PermissionState
@@ -203,6 +205,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
     private var currentStyle = CameraStyle.PHOTO
     private var canFlipCamera = true
+    private var assistantCaptureIssued = false
 
     private var cameraSettingsSheet: CameraSettingsSheet? = null
     private var proControlsSheet: ProControlsSheet? = null
@@ -482,7 +485,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             Haptics.tick(proButton)
             cameraSettingsSheet?.dismiss()
             proControlsSheet?.dismiss()
-            proControlsSheet = ProControlsSheet(this, viewModel).also {
+            proControlsSheet = ProControlsSheet(this, viewModel, viewFinder).also {
                 it.show()
             }
         }
@@ -528,10 +531,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             // Hide preview blur
             previewBlurView.isVisible = false
 
-            // Issue capture if requested via assistant
-            if ((launchedViaVoiceIntent || assistantIntent?.cameraOpenOnly != null)
-                && assistantIntent?.cameraOpenOnly != true
+            // Issue capture if requested via assistant. This callback can fire
+            // again after a camera rebind, so issue the assistant capture once.
+            if (!assistantCaptureIssued &&
+                (launchedViaVoiceIntent || assistantIntent?.cameraOpenOnly != null) &&
+                assistantIntent?.cameraOpenOnly != true
             ) {
+                assistantCaptureIssued = true
                 shutterButton.performClick()
             }
         }
@@ -758,6 +764,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // Detach CameraController from ScreenFlashView
         screenFlashView.setController(null)
 
+        // Release the retained preview SurfaceTexture. The camera controller is
+        // unbound by CameraViewModel.onCleared() when the Activity finishes.
+        previewBlurView.previewView = null
+        persistentPreview.release()
+
         super.onDestroy()
     }
 
@@ -851,6 +862,22 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     cameraConfiguration.camera.supportedExtensionModes
                 )
                 bindCameraUseCases(cameraConfiguration)
+            }
+        }
+
+        launch {
+            combine(
+                viewModel.manualControl,
+                viewModel.cameraConfiguration,
+            ) { manualControl, cameraConfiguration ->
+                manualControl to cameraConfiguration
+            }.collectLatest { (manualControl, cameraConfiguration) ->
+                if (cameraConfiguration == null) {
+                    return@collectLatest
+                }
+                viewModel.cameraController.camera2CameraControl?.setCaptureRequestOptions(
+                    buildCamera2Options(cameraConfiguration, manualControl)
+                )
             }
         }
 
@@ -1656,36 +1683,9 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 return@launch
             }
 
-            val camera2Options = cameraConfiguration.camera2Options
-
             // Set Camera2 CaptureRequest options
-            camera2CameraControl.setCaptureRequestOptions(CaptureRequestOptions.Builder()
-                .setFrameRate(
-                    when (cameraConfiguration) {
-                        is CameraConfiguration.Video -> cameraConfiguration.videoFrameRate
-                        else -> null
-                    }
-                )
-                .setVideoStabilizationMode(
-                    when (cameraConfiguration) {
-                        is CameraConfiguration.Video -> when (
-                            cameraConfiguration.enableVideoStabilization
-                        ) {
-                            true -> VideoStabilizationMode.getMode(cameraConfiguration.camera)
-                            false -> null
-                        }
-
-                        else -> null
-                    } ?: VideoStabilizationMode.OFF
-                )
-                .setEdgeMode(camera2Options.edgeMode)
-                .setNoiseReductionMode(camera2Options.noiseReductionMode)
-                .setShadingMode(camera2Options.shadingMode)
-                .setColorCorrectionAberrationMode(camera2Options.colorCorrectionAberrationMode)
-                .setDistortionCorrectionMode(camera2Options.distortionCorrectionMode)
-                .setHotPixelMode(camera2Options.hotPixelMode)
-                .setWhiteBalancePreset(camera2Options.whiteBalancePreset)
-                .build()
+            camera2CameraControl.setCaptureRequestOptions(
+                buildCamera2Options(cameraConfiguration, viewModel.manualControl.value)
             )
         }
 
@@ -1694,6 +1694,42 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         // Reset exposure level
         viewModel.setExposureCompensationLevel(0.5f)
+    }
+
+    private fun buildCamera2Options(
+        cameraConfiguration: CameraConfiguration,
+        manualControl: ManualControlState,
+    ): CaptureRequestOptions {
+        val camera2Options = cameraConfiguration.camera2Options
+
+        return CaptureRequestOptions.Builder()
+            .setFrameRate(
+                when (cameraConfiguration) {
+                    is CameraConfiguration.Video -> cameraConfiguration.videoFrameRate
+                    else -> null
+                }
+            )
+            .setVideoStabilizationMode(
+                when (cameraConfiguration) {
+                    is CameraConfiguration.Video -> when (
+                        cameraConfiguration.enableVideoStabilization
+                    ) {
+                        true -> VideoStabilizationMode.getMode(cameraConfiguration.camera)
+                        false -> null
+                    }
+
+                    else -> null
+                } ?: VideoStabilizationMode.OFF
+            )
+            .setEdgeMode(camera2Options.edgeMode)
+            .setNoiseReductionMode(camera2Options.noiseReductionMode)
+            .setShadingMode(camera2Options.shadingMode)
+            .setColorCorrectionAberrationMode(camera2Options.colorCorrectionAberrationMode)
+            .setDistortionCorrectionMode(camera2Options.distortionCorrectionMode)
+            .setHotPixelMode(camera2Options.hotPixelMode)
+            .setWhiteBalancePreset(camera2Options.whiteBalancePreset)
+            .setManualControls(manualControl)
+            .build()
     }
 
     private fun updateGalleryButton(uri: Uri?, fromCapture: Boolean) {

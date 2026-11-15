@@ -8,7 +8,7 @@ processing on Samsung Exynos hardware.
 
 ## Status
 
-**0.8.0 - release scaffolding, accessibility and localization.**
+**0.9.0 - manual Pro controls and preview bridge hardening.**
 
 Tested on a Samsung Galaxy S26 base model:
 
@@ -73,10 +73,23 @@ Tested on a Samsung Galaxy S26 base model:
     lock-screen-visible notification and Stop action
   - partial wake lock keeps encoding alive with the display off
   - returning to the app restores the existing camera task and recording timer
+- Preview bridge hardening:
+  - the first-frame gate resets after every rebind, so the blurred preview is
+    removed after mode, lens and aspect-ratio changes
+  - the retained SurfaceTexture is safely restored or replaced when the
+    TextureView recreates it, and released when the Activity finishes
+  - reflection failures leave the bridge retryable instead of silently
+    producing a blank preview
 - Pro controls panel:
   - exposure compensation slider
   - white balance presets: Auto, Daylight, Cloudy, Incandescent, Fluorescent
   - applied to preview and capture through Camera2 interop
+  - manual ISO, shutter speed and focus sliders with Auto/Manual switches
+  - live luminance histogram sampled from the preview
+  - manual focus disables tap-to-focus; manual exposure disables auto exposure
+    and flash
+  - manual controls stay hidden for camera-extension modes where Camera2
+    interop is not reliable
 - Pixel look v2 for stills:
   - optional **Pixel look** toggle in quick settings and full settings (default on)
   - filmic S-curve tone mapping with lifted shadows and rolled-off highlights
@@ -124,9 +137,9 @@ These are the next milestones, in order:
    - CameraX `CameraEffect` shader/LUT for preview and video
    - RAW/JPEG capture with edge enhancement and noise reduction disabled
    - aligned multi-frame HDR/Night fallback
-2. **Full manual Pro mode** — ISO, shutter, focus, metering, histogram, focus
-   peaking and RAW capture via Camera2 interop. The current Pro panel exposes
-   exposure compensation and white balance presets only.
+2. **Pro mode follow-ups** - metering modes, focus peaking, a RAW shortcut and
+   manual controls inside HDR/Night/Portrait extensions. Manual ISO, shutter,
+   focus and the live histogram are implemented in 0.9.0.
 3. **More modes** — Slow-mo, Hyperlapse, Panorama, Document, Macro and Dual View.
 4. **Settings parity** — Camera Assistant equivalents: auto lens switching,
    quick-tap shutter, focus priority, picture softening, timer multi-photo,
@@ -218,8 +231,16 @@ manual dispatch.
   map.
 - The Pixel look does not reproduce Google HDR+ or Night Sight; it is a
   colour/tone grade on top of the device's JPEG processing.
-- Pro controls currently expose exposure compensation and white balance only.
-  Manual ISO, shutter, focus and histogram are not implemented yet.
+- Manual Pro controls need on-device verification: ISO/shutter values, the
+  diopter focus range, tap-to-focus hand-off and the live histogram should be
+  checked on the S26. The histogram is sampled from a 96x96 preview copy, not a
+  native sensor histogram.
+- Manual exposure turns off auto exposure and flash. Manual controls are hidden
+  in HDR/Night/Portrait extension modes because the extension pipeline owns the
+  capture request.
+- The preview bridge resets its first-frame gate per rebind, but the blur
+  removal, SurfaceTexture swap and Activity-finish release still need a
+  background/foreground device test.
 - The 4:3/16:9 viewfinder and still-capture fix is covered by unit tests,
   but the actual saved photo resolution still needs on-device verification.
 - The accessibility pass (TalkBack focus order, slider actions and 48dp targets)
