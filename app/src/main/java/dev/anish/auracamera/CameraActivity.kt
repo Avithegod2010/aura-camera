@@ -78,6 +78,7 @@ import coil3.video.VideoFrameDecoder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -190,6 +191,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val viewFinder by lazy { findViewById<TextureView>(R.id.viewFinder) }
     private val persistentPreview by lazy { PersistentPreviewSurface(viewFinder) }
     private val viewFinderFocus by lazy { findViewById<ImageView>(R.id.viewFinderFocus) }
+
+    /**
+     * Extension mode of the last successful bind. Leaving an extension (Night or
+     * Portrait back to Photo) needs the old extension session to finish tearing
+     * down before the plain camera is bound; see [bindCameraUseCases].
+     */
+    private var lastBoundExtensionMode: Int? = null
     private val zoomLevel by lazy { findViewById<HorizontalSlider>(R.id.zoomLevel) }
 
     // System services
@@ -1504,7 +1512,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     /**
      * Rebind cameraProvider use cases
      */
-    private fun bindCameraUseCases(cameraConfiguration: CameraConfiguration) {
+    private suspend fun bindCameraUseCases(cameraConfiguration: CameraConfiguration) {
         // A video capture keeps the camera bound while the Activity is stopped.
         // On resume the configuration flow re-emits; don't unbind/rebind it.
         if (viewModel.cameraState.value.isRecordingVideo ||
@@ -1528,6 +1536,24 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         // Unbind previous use cases
         viewModel.cameraController.unbind()
+
+        // Leaving a CameraX extension (Night/Portrait back to Photo) tears the
+        // extension session down asynchronously. Binding a plain selector in the
+        // same call races that teardown: CameraExtensionUtils then logs "sending
+        // message to a Handler on a dead thread" and the new session never comes
+        // up, leaving the carousel stuck on the old mode. Let the teardown finish.
+        val previousExtensionMode = lastBoundExtensionMode
+        if (previousExtensionMode != null &&
+            previousExtensionMode != cameraConfiguration.extensionMode
+        ) {
+            Log.d(
+                LOG_TAG,
+                "Extension mode $previousExtensionMode -> " +
+                    "${cameraConfiguration.extensionMode}: waiting " +
+                    "${EXTENSION_TEARDOWN_DELAY_MS}ms for the old session to close"
+            )
+            delay(EXTENSION_TEARDOWN_DELAY_MS)
+        }
 
         // Hide grid until preview is ready
         gridView.alpha = 0f
@@ -1700,6 +1726,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         // Reset exposure level
         viewModel.setExposureCompensationLevel(0.5f)
+
+        // Record what this session was bound with, so the next rebind knows
+        // whether it is leaving an extension.
+        lastBoundExtensionMode = cameraConfiguration.extensionMode
     }
 
     private fun buildCamera2Options(
@@ -2165,6 +2195,15 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         private const val MSG_HIDE_FOCUS_RING = 1
         private const val MSG_HIDE_EXPOSURE_SLIDER = 2
         private const val MSG_ON_PINCH_TO_ZOOM = 3
+
+        /**
+         * How long to let a CameraX extension session close before rebinding the
+         * plain camera. 200 ms is a conservative starting point, not a measured
+         * value: the failure mode is a burst of dead-handler exceptions from
+         * CameraExtensionUtils and the real close time has not been measured on
+         * hardware yet. Verify on the S26 before trusting it.
+         */
+        private const val EXTENSION_TEARDOWN_DELAY_MS = 200L
 
         private const val REQUEST_NOTIFICATION_PERMISSION = 100
 
