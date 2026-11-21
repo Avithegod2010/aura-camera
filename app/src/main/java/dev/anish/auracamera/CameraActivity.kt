@@ -13,10 +13,8 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
-import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.AnimatedVectorDrawable
-import android.graphics.drawable.ColorDrawable
 import android.icu.text.DecimalFormat
 import android.net.Uri
 import android.os.Build
@@ -32,6 +30,7 @@ import android.view.GestureDetector
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.TextureView
+import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.ImageButton
@@ -187,6 +186,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val timerButton by lazy { findViewById<ImageButton>(R.id.timerButton) }
     private val topBarLayout by lazy { findViewById<ViewGroup>(R.id.topBarLayout) }
     private val videoRecordingStateButton by lazy { findViewById<ImageButton>(R.id.videoRecordingStateButton) }
+    private val captureFlashView by lazy { findViewById<View>(R.id.captureFlashView) }
     private val viewFinder by lazy { findViewById<TextureView>(R.id.viewFinder) }
     private val persistentPreview by lazy { PersistentPreviewSurface(viewFinder) }
     private val viewFinderFocus by lazy { findViewById<ImageView>(R.id.viewFinderFocus) }
@@ -823,10 +823,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
                     is Event.PhotoCaptureStatus -> when (event) {
                         is Event.PhotoCaptureStatus.CaptureStarted -> {
-                            viewFinder.foreground = ColorDrawable(Color.BLACK)
-                            ValueAnimator.ofInt(0, 255, 0).apply {
+                            captureFlashView.alpha = 0f
+                            ValueAnimator.ofFloat(0f, 1f, 0f).apply {
                                 addUpdateListener { anim ->
-                                    viewFinder.foreground.alpha = anim.animatedValue as Int
+                                    captureFlashView.alpha = anim.animatedValue as Float
                                 }
                             }.start()
                         }
