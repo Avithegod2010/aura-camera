@@ -75,8 +75,14 @@ jobs:
           if-no-files-found: warn
 
   instrumented:
+    name: instrumented (API ${{ matrix.api-level }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      # One API level failing must not cancel the other.
+      fail-fast: false
+      matrix:
+        api-level: [34, 36]
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
 
@@ -111,11 +117,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run instrumented tests on emulator (API 34)
+      - name: Run instrumented tests on emulator (API ${{ matrix.api-level }})
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api-level }}
           arch: x86_64
+          # The camera tests need a camera: the default AVD profile ships the
+          # virtual scene, and the emulated pattern camera is lighter to render
+          # headless than the scene.
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+            -camera-back emulated -camera-front emulated
           script: |
             set -e
             ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
@@ -127,7 +139,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: instrumented-test-reports
+          name: instrumented-test-reports-api${{ matrix.api-level }}
           path: |
             app/build/reports/androidTests/connected
             app/build/outputs/androidTest-results
@@ -137,6 +149,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: instrumented-failure-screenshots
+          name: instrumented-failure-screenshots-api${{ matrix.api-level }}
           path: screenshots
           if-no-files-found: warn
+
