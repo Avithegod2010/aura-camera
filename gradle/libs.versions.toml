@@ -22,6 +22,9 @@ recyclerview = "1.3.2"
 zxing = "3.5.3"
 zxing-cpp = "3.1.1"
 junit = "4.13.2"
+androidx-test = "1.7.0"
+androidx-test-ext-junit = "1.3.0"
+espresso = "3.7.0"
 generateBp = "+"
 
 [libraries]
@@ -49,6 +52,10 @@ material = { group = "com.google.android.material", name = "material", version.r
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 zxing-cpp-android = { group = "io.github.zxing-cpp", name = "android", version.ref = "zxing-cpp" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidx-test" }
+androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "androidx-test" }
+androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
+androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -46,6 +46,8 @@ android {
         targetSdk = 36
         versionCode = 11
         versionName = "0.9.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -128,5 +130,10 @@ dependencies {
     implementation(libs.zxing.cpp.android)
 
     testImplementation(libs.junit)
+
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.espresso.core)
 }
 
