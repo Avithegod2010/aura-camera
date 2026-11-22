@@ -61,6 +61,7 @@ class CameraModeSelectorLayout @JvmOverloads constructor(
     private var inQrMode = false
     private var supportedExtensionModes: Set<Int>? = null
     private var inSingleCaptureMode = false
+    private var videoAllowed = true
     private var cameraState = CameraState.IDLE
 
     var onStyleSelectedCallback: (style: CameraStyle) -> Unit = {}
@@ -131,6 +132,21 @@ class CameraModeSelectorLayout @JvmOverloads constructor(
         updateButtons()
     }
 
+    /**
+     * Hide the Video label for sessions that cannot record (the lock-screen camera), so the
+     * carousel does not offer a mode the capture path will refuse.
+     */
+    fun setVideoAllowed(videoAllowed: Boolean) {
+        if (this.videoAllowed == videoAllowed) return
+        this.videoAllowed = videoAllowed
+
+        if (!isStyleSupported(currentStyle)) {
+            setCurrentStyle(CameraStyle.PHOTO)
+        } else {
+            updateButtons()
+        }
+    }
+
     fun setCameraState(cameraState: CameraState) {
         this.cameraState = cameraState
 
@@ -164,6 +180,8 @@ class CameraModeSelectorLayout @JvmOverloads constructor(
     }
 
     private fun isStyleSupported(style: CameraStyle): Boolean {
+        if (style == CameraStyle.VIDEO && !videoAllowed) return false
+
         val extensionMode = style.extensionMode ?: return true
         if (extensionMode == ExtensionMode.NONE) return true
         return supportedExtensionModes?.contains(extensionMode) != false

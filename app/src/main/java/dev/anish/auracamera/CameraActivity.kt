@@ -196,6 +196,21 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val keyguardManager by lazy { getSystemService(KeyguardManager::class.java) }
 
     /**
+     * Whether this activity was started from the lock screen.
+     *
+     * Both the dedicated [SecureCameraActivity] and the secure media intents count: the
+     * intent can be delivered to the normal camera activity when the dedicated one is not
+     * the best match, and in either case the session must never publish to shared storage
+     * before the device is unlocked.
+     */
+    private val isSecureCaptureSession: Boolean
+        get() = this is SecureCameraActivity ||
+                intent?.action in setOf(
+                    MediaStore.ACTION_IMAGE_CAPTURE_SECURE,
+                    MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE,
+                )
+
+    /**
      * The currently shown URI.
      */
     private var galleryButtonUri: Uri? = null
@@ -424,6 +439,14 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // Initialize initial camera mode
         overrideInitialCameraMode()?.let {
             viewModel.initialCameraMode = it
+        }
+
+        // Must be set before the camera is configured: it decides the capture output
+        // format and whether a capture can reach shared storage at all.
+        viewModel.secureCaptureMode.value = isSecureCaptureSession
+        if (isSecureCaptureSession) {
+            // Videos are written straight to DCIM and cannot be held back for unlock.
+            cameraModeSelectorLayout.setVideoAllowed(false)
         }
 
         // Handle intent
@@ -750,6 +773,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     override fun onStart() {
         super.onStart()
         viewModel.onActivityStarted()
+
+        // Photos taken from the lock screen wait in app-private storage. This is the first
+        // moment after an unlock where they are due, and the call is a no-op while locked.
+        viewModel.publishPendingSecureCaptures()
     }
 
     override fun onStop() {
@@ -820,6 +847,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
                     is Event.FlipCameraAnimation ->
                         (flipCameraButton.drawable as AnimatedVectorDrawable).start()
+
+                    is Event.SecureCapturesPublished -> event.uris.lastOrNull()?.let {
+                        onCapturedMedia(it)
+                    }
 
                     is Event.PhotoCaptureStatus -> when (event) {
                         is Event.PhotoCaptureStatus.CaptureStarted -> {
@@ -1798,6 +1829,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             object : KeyguardManager.KeyguardDismissCallback() {
                 override fun onDismissSucceeded() {
                     super.onDismissSucceeded()
+                    // The keyguard is gone: any lock-screen capture can now be published.
+                    viewModel.publishPendingSecureCaptures()
                     runnable()
                 }
             }

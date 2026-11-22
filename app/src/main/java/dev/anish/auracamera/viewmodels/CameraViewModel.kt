@@ -8,6 +8,7 @@ package dev.anish.auracamera.viewmodels
 import android.annotation.SuppressLint
 import android.animation.ValueAnimator
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.Intent
 import android.content.IntentFilter
 import android.graphics.ImageFormat
@@ -100,6 +101,7 @@ import dev.anish.auracamera.repositories.CameraRepository
 import dev.anish.auracamera.service.VideoRecordingService
 import dev.anish.auracamera.utils.CameraSoundsUtils
 import dev.anish.auracamera.utils.PixelLookProcessor
+import dev.anish.auracamera.utils.SecureCaptureStore
 import dev.anish.auracamera.utils.StorageUtils
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -199,6 +201,15 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
      * Whether the current session is in single capture mode.
      */
     val inSingleCaptureMode = MutableStateFlow(false)
+
+    /**
+     * Whether this session was launched from the lock screen (`*_SECURE` intents).
+     *
+     * A secure session must never write media to shared storage while the device is
+     * locked, so captures are held in [SecureCaptureStore] and only published once the
+     * keyguard has been dismissed.
+     */
+    val secureCaptureMode = MutableStateFlow(false)
 
     private val _cameraConfiguration = MutableStateFlow<CameraConfiguration?>(null)
     val cameraConfiguration = _cameraConfiguration
@@ -1208,11 +1219,21 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                 isReversedHorizontal = preferencesRepository.photoFfcMirror.value
             }
         }
+        // A lock-screen ("secure") capture is written to app-private storage and only
+        // published after the keyguard is dismissed. Writing it to DCIM/Camera here would
+        // expose a pre-unlock photo to every app with READ_MEDIA_IMAGES and put it in the
+        // user's camera roll before they ever unlocked the phone.
+        val secureCaptureFile = if (photoOutputStream == null && secureCaptureMode.value) {
+            SecureCaptureStore.newFile(applicationContext, timestamp)
+        } else {
+            null
+        }
         // A normal SDR JPEG that will receive the Pixel look is captured to an
         // app-private file first. Samsung MediaStore refuses openInputStream()
         // for the app's own new URI on this device, so grading through the URI
         // would silently fail. The processed file is published afterwards.
         val tempPhotoFile = if (
+            secureCaptureFile == null &&
             photoOutputStream == null &&
             imageOutputFormat == ImageCapture.OUTPUT_FORMAT_JPEG &&
             !preferencesRepository.usePhotoJpegUltraHdr.value &&
@@ -1222,12 +1243,17 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         } else {
             null
         }
-        val outputOptions = if (tempPhotoFile != null) {
-            ImageCapture.OutputFileOptions.Builder(tempPhotoFile)
+        val outputOptions = when {
+            secureCaptureFile != null -> ImageCapture.OutputFileOptions
+                .Builder(secureCaptureFile)
                 .setMetadata(metadata)
                 .build()
-        } else {
-            StorageUtils.getPhotoMediaStoreOutputOptions(
+
+            tempPhotoFile != null -> ImageCapture.OutputFileOptions.Builder(tempPhotoFile)
+                .setMetadata(metadata)
+                .build()
+
+            else -> StorageUtils.getPhotoMediaStoreOutputOptions(
                 applicationContext.contentResolver,
                 metadata,
                 mimeType,
@@ -1263,6 +1289,30 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                 }
 
                 val savedUri = output.savedUri
+
+                if (secureCaptureFile != null) {
+                    viewModelScope.launch(Dispatchers.IO) {
+                        if (preferencesRepository.pixelLook.value) {
+                            runCatching {
+                                PixelLookProcessor.applyToFile(secureCaptureFile)
+                            }.onFailure {
+                                Log.w(LOG_TAG, "Pixel look processing failed", it)
+                            }
+                        }
+
+                        // Deliberately not published and not broadcast: it waits in
+                        // SecureCaptureStore until the user has unlocked the device.
+                        // No URI is handed back because the file is not readable by
+                        // anything outside this app yet.
+                        emitEvent(
+                            Event.PhotoCaptureStatus.ImageSaved(
+                                ImageCapture.OutputFileResults(null),
+                                null,
+                            )
+                        )
+                    }
+                    return
+                }
 
                 if (tempPhotoFile != null) {
                     viewModelScope.launch(Dispatchers.IO) {
@@ -1366,6 +1416,18 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
         when (imageOutputFormat) {
             ImageCapture.OUTPUT_FORMAT_RAW_JPEG -> {
+                if (secureCaptureMode.value) {
+                    // RAW and RAW+JPEG always insert their own MediaStore entry, so a
+                    // lock-screen session must never take that path. The configuration
+                    // forces JPEG for secure sessions; this guard covers a stale control.
+                    cameraController.takePicture(
+                        outputOptions,
+                        ContextCompat.getMainExecutor(applicationContext),
+                        onImageSavedCallback,
+                    )
+                    return
+                }
+
                 // Create output options object which contains raw file + metadata
                 val rawOutputOptions = StorageUtils.getPhotoMediaStoreOutputOptions(
                     applicationContext.contentResolver,
@@ -1398,6 +1460,13 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
     }
 
     fun captureVideo() {
+        // A lock-screen session must not create video in DCIM: the recording would be
+        // readable by every gallery app before the device is unlocked.
+        if (secureCaptureMode.value) {
+            Log.w(LOG_TAG, "Refusing to record video from a lock-screen session")
+            return
+        }
+
         if (cameraState.value != CameraState.IDLE) {
             if (cameraController.isRecording) {
                 // Stop the current recording session.
@@ -1533,6 +1602,13 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
     fun setCameraMode(
         cameraMode: CameraMode,
     ) = viewModelScope.launch {
+        // Video is not offered from the lock screen, but a swipe or an assistant intent can
+        // still ask for it; refuse before the capture path ever sees a video configuration.
+        if (secureCaptureMode.value && cameraMode == CameraMode.VIDEO) {
+            Log.w(LOG_TAG, "Video mode is unavailable from the lock screen")
+            return@launch
+        }
+
         updateConfiguration<CameraConfiguration> { cameraConfiguration ->
             if (cameraConfiguration.cameraMode == cameraMode) {
                 return@updateConfiguration cameraConfiguration
@@ -1987,6 +2063,29 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
     fun fileExists(uri: Uri) = mediaRepository.fileExists(uri)
 
     /**
+     * Publish the photos taken from the lock screen into DCIM/Camera.
+     *
+     * Fail-closed: while the keyguard is still up this returns without touching anything,
+     * so a caller that fires too early cannot leak a pre-unlock photo into shared storage.
+     * Safe to call on every start and on every successful keyguard dismissal.
+     */
+    fun publishPendingSecureCaptures() {
+        if (!isKeyguardDismissed()) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            val published = SecureCaptureStore.publishPending(applicationContext)
+
+            if (published.isNotEmpty()) {
+                published.forEach { mediaRepository.broadcastNewPicture(it) }
+                emitEvent(Event.SecureCapturesPublished(published))
+            }
+        }
+    }
+
+    private fun isKeyguardDismissed(): Boolean =
+        applicationContext.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == false
+
+    /**
      * Get whether or not any camera currently supports video mode.
      */
     suspend fun isVideoRecordingAvailable() = cameraRepository.cameras.first().any {
@@ -2046,6 +2145,10 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             val disableJpegWithRaw = preferencesRepository.disableJpegWithRaw.value
             val photoOutputFormat = when {
                 inSingleCaptureMode.value -> PhotoOutputFormat.JPEG
+
+                // RAW, RAW+JPEG and Ultra HDR each write their own MediaStore entry, and a
+                // lock-screen session is only allowed to write to app-private storage.
+                secureCaptureMode.value -> PhotoOutputFormat.JPEG
 
                 enableRawImageCapture
                         && disableJpegWithRaw

@@ -5,6 +5,7 @@
 
 package dev.anish.auracamera.models
 
+import android.net.Uri
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import java.io.ByteArrayOutputStream
@@ -28,6 +29,12 @@ sealed interface Event {
      * Start the flip camera button animation.
      */
     data object FlipCameraAnimation : Event
+
+    /**
+     * Photos taken from the lock screen have just been published to DCIM/Camera after the
+     * device was unlocked, oldest first. The last entry is the newest capture.
+     */
+    data class SecureCapturesPublished(val uris: List<Uri>) : Event
 
     /**
      * Photo capture event.
