@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import org.gradle.testing.jacoco.tasks.JacocoReport
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.FileInputStream
 import java.util.Properties
@@ -10,6 +11,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    jacoco
 }
 
 // Release signing is optional: F-Droid builds Aura Camera from source and signs
@@ -85,6 +87,9 @@ android {
         debug {
             // Append .dev to package name so we won't conflict with AOSP build.
             applicationIdSuffix = ".dev"
+            // Needed for jacocoTestReport: AGP instruments the unit-test run and
+            // writes an .exec file the report task consumes.
+            enableUnitTestCoverage = true
         }
     }
 
@@ -137,3 +142,35 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.core)
 }
 
+
+/**
+ * Coverage for the JVM suite.
+ *
+ * Instrumented coverage would need a running device, which this project does not
+ * rely on; the JVM suite is the part that can be measured on any machine and in CI.
+ * Run with: ./gradlew :app:jacocoTestReport
+ */
+tasks.register<JacocoReport>("jacocoTestReport") {
+    group = "verification"
+    description = "Unit-test coverage report (HTML + XML) for the debug variant."
+    dependsOn("testDebugUnitTest")
+
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+
+    val kotlinClasses = layout.buildDirectory.dir("tmp/kotlin-classes/debug")
+    val javaClasses = layout.buildDirectory.dir("intermediates/javac/debug/classes")
+
+    classDirectories.setFrom(
+        files(kotlinClasses, javaClasses).asFileTree.matching {
+            // Generated scaffolding has no behaviour worth measuring.
+            exclude("**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*")
+        }
+    )
+    sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
+    // AGP writes the instrumented run's data somewhere under build/; pick it up
+    // wherever it lands rather than pinning an AGP-version-specific path.
+    executionData.setFrom(fileTree(layout.buildDirectory) { include("**/*.exec") })
+}
