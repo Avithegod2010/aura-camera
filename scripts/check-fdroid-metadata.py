@@ -76,6 +76,22 @@ def git_tag_exists(repo_root, tag):
         return False
 
 
+def repo_has_tags(repo_root):
+    """False on a tagless clone, which is what actions/checkout gives CI.
+
+    The tag check is only meaningful where tags exist. Failing CI because the
+    runner checked out without tags trains people to ignore the check.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "-C", repo_root, "tag", "-l"],
+            capture_output=True, text=True, timeout=20,
+        )
+        return bool(out.stdout.strip())
+    except Exception:
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metadata", default=DEFAULT_METADATA)
@@ -131,9 +147,14 @@ def main():
 
     commit_ref = str(latest.get("commit", ""))
     if commit_ref:
-        checker.check(git_tag_exists(args.repo_root, commit_ref),
-                      f"commit ref {commit_ref} exists locally",
-                      "run: git fetch --tags" if commit_ref.startswith("v") else "")
+        if not repo_has_tags(args.repo_root):
+            checker.check(True, f"commit ref {commit_ref} not verifiable in this clone",
+                          "no tags fetched (shallow CI checkout); skipped")
+        else:
+            checker.check(git_tag_exists(args.repo_root, commit_ref),
+                          f"commit ref {commit_ref} exists locally",
+                          "" if git_tag_exists(args.repo_root, commit_ref)
+                          else "run: git fetch --tags")
 
     checker.check(meta.get("CurrentVersionCode") == code,
                   "CurrentVersionCode matches the build",
