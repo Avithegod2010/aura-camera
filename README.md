@@ -21,9 +21,10 @@ Tested on a Samsung Galaxy S26 base model:
 | Capabilities | RAW, MANUAL_SENSOR, MANUAL_POST_PROCESSING, BURST_CAPTURE, LOGICAL_MULTI_CAMERA, 10-bit HDR |
 | Zoom range | 0.6x–10x on the logical back camera |
 
-The last device-validated build was 0.6.1. The 0.7.0–0.9.0 capture,
-preview-bridge, accessibility and Pro changes are code- and CI-verified but not
-yet re-tested on the phone.
+The last build installed on the phone was 0.6.1, but a device pass on 2026-11-17
+found that **still capture crashed on every shutter press in every release since
+0.5.0** (fixed in `9a8f687`, not yet re-tested on hardware). Treat everything below
+as code- and CI-verified rather than device-verified.
 
 ## Implemented in this build
 
@@ -224,6 +225,15 @@ manual dispatch.
 
 ## Known issues
 
+- **Fixed, pending re-test:** every shutter press crashed the activity from 0.5.0
+  onward (`TextureView doesn't support displaying a foreground drawable`). The flash
+  scrim now lives on an overlay `View` (`9a8f687`); a still saving to `DCIM` on a real
+  device is still the missing proof.
+- **Open:** switching from Night back to Photo does not take effect. The tap is
+  delivered, the carousel stays on Night, and the log shows a burst of dead-handler
+  exceptions as the CameraX extension session tears down. A candidate fix waits
+  200 ms after `unbind()` before rebinding (`local/night-to-photo`); it compiles but
+  has not been near a device.
 - The thermal-status Snackbar uses the Material inverse surface and can truncate
   long messages; it will be restyled in a later pass.
 - The top controls are offset below the camera privacy chip. Verify on your
@@ -256,9 +266,9 @@ manual dispatch.
   and a feature graphic. The screenshots are pending the physical phone.
 - The package ID is still `dev.anish.auracamera`; decide on the final ID before
   the first public release.
-- Background recording stops if Aura Camera is swiped away from Recents or
-  force-stopped. Continuing after task removal would require the camera session
-  to live entirely in the recording service.
+- Background recording across task removal is **untested**. The service declares
+  `stopWithTask="false"`, which should keep it alive after the app is swiped away,
+  but nothing has verified that on hardware; a force-stop always ends recording.
 - Android requires an ongoing foreground-service notification while recording;
   the camera and microphone privacy indicators remain visible in the background.
 - The visual rotation compensation rotates the icon controls, zoom capsule and
