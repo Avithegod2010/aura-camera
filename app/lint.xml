@@ -4,5 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <lint>
-    <issue id="MissingTranslation" severity="ignore" />
+    <!-- Reported, not suppressed: 17 Aura-era strings are still untranslated in
+         every locale (run scripts/check-translations.py for the live list).
+         Kept at warning rather than error so a partially translated locale
+         does not fail the build, while the report keeps the gap visible. -->
+    <issue id="MissingTranslation" severity="warning" />
 </lint>

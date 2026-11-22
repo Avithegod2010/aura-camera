@@ -59,6 +59,9 @@ jobs:
           python3 -m pip install --quiet --disable-pip-version-check pyyaml
           python3 scripts/check-fdroid-metadata.py
 
+      - name: Translation gap report
+        run: python3 scripts/check-translations.py --json translation-report.json
+
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
@@ -77,6 +80,7 @@ jobs:
           path: |
             app/build/reports/tests/testDebugUnitTest
             app/build/reports/lint-results-debug.html
+            translation-report.json
           if-no-files-found: warn
 
   instrumented:
