@@ -1900,16 +1900,21 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             }
         }
 
-        outputUri?.let {
+        outputUri?.let { uri ->
             try {
-                contentResolver.openOutputStream(it, "wt").use { outputStream ->
+                // openOutputStream returns null when the provider refuses the URI;
+                // the previous `outputStream!!` turned that into an NPE instead of the
+                // handled failure path below.
+                val outputStream = contentResolver.openOutputStream(uri, "wt")
+                    ?: throw FileNotFoundException("No output stream for $uri")
+                outputStream.use { output ->
                     when (input) {
-                        is InputStream -> input.use {
-                            input.copyTo(outputStream!!)
-                        }
+                        is InputStream -> input.use { source -> source.copyTo(output) }
 
-                        is Uri -> contentResolver.openInputStream(input).use { inputStream ->
-                            inputStream!!.copyTo(outputStream!!)
+                        is Uri -> {
+                            val inputStream = contentResolver.openInputStream(input)
+                                ?: throw FileNotFoundException("No input stream for $input")
+                            inputStream.use { source -> source.copyTo(output) }
                         }
 
                         else -> throw IllegalStateException("Input is not Uri or InputStream")
