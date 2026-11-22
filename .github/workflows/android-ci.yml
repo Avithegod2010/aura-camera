@@ -43,7 +43,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Increase Gradle heap for CI
-        run: sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m/' gradle.properties
+        run: sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=768m/' gradle.properties
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
@@ -111,7 +111,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Increase Gradle heap for CI
-        run: sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m/' gradle.properties
+        run: sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=768m/' gradle.properties
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
