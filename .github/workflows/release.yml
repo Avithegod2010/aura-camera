@@ -67,6 +67,17 @@ jobs:
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
 
+      - name: Build release notes
+        id: notes
+        # Notes come from the same fastlane changelog F-Droid shows. A tag without a
+        # changelog still publishes, falling back to GitHub's generated notes.
+        run: |
+          if python3 scripts/release-notes.py --out release-notes.md; then
+            echo "path=release-notes.md" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -74,8 +85,19 @@ jobs:
         run: |
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${{ steps.apk.outputs.path }}" --clobber
+            NOTES="${{ steps.notes.outputs.path }}"
+            if [ -n "$NOTES" ] && [ -f "$NOTES" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file "$NOTES"
+            fi
           else
-            gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.path }}" \
-              --title "Aura Camera $GITHUB_REF_NAME" \
-              --generate-notes
+            NOTES="${{ steps.notes.outputs.path }}"
+            if [ -n "$NOTES" ] && [ -f "$NOTES" ]; then
+              gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.path }}" \
+                --title "Aura Camera $GITHUB_REF_NAME" \
+                --notes-file "$NOTES"
+            else
+              gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.path }}" \
+                --title "Aura Camera $GITHUB_REF_NAME" \
+                --generate-notes
+            fi
           fi

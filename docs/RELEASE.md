@@ -16,7 +16,21 @@ same source tree works for both paths.
 
 ## 1. Version bump
 
-Update both values in `app/build.gradle.kts`:
+Use the script — it updates both values and creates the changelog stub in one step:
+
+```bash
+python scripts/bump-version.py --bump minor        # dry run, prints the plan
+python scripts/bump-version.py --bump minor --apply
+```
+
+Or set both explicitly:
+
+```bash
+python scripts/bump-version.py --version 0.10.0 --code 12 --apply
+```
+
+It refuses a versionCode that does not increase, and never overwrites an existing
+changelog. By hand, the two values live in `app/build.gradle.kts`:
 
 ```kotlin
 versionCode = 11
