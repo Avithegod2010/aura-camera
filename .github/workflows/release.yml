@@ -67,6 +67,16 @@ jobs:
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
 
+      - name: Upload R8 mapping
+        # Without this, every stack trace from an obfuscated release build is
+        # unreadable - which is exactly when someone needs to read one. Keep it
+        # as long as the release exists.
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-camera-mapping-${{ github.ref_name }}
+          path: app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn
+
       - name: Build release notes
         id: notes
         # Notes come from the same fastlane changelog F-Droid shows. A tag without a

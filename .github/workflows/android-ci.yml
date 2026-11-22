@@ -51,6 +51,12 @@ jobs:
       - name: Unit tests
         run: ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
 
+      - name: Coverage report
+        # Report only, no threshold: a gate without a measured baseline is an
+        # arbitrary number. Publishing the figure every run is what makes the
+        # 3.6%-style statement checkable rather than folklore.
+        run: ./gradlew :app:jacocoTestReport --no-daemon --stacktrace
+
       - name: Lint
         run: ./gradlew :app:lintDebug --no-daemon --stacktrace
 
@@ -64,6 +70,9 @@ jobs:
 
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Check APK size budget
+        run: python3 scripts/check-apk-size.py app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
@@ -79,6 +88,7 @@ jobs:
           name: test-and-lint-reports
           path: |
             app/build/reports/tests/testDebugUnitTest
+            app/build/reports/jacoco
             app/build/reports/lint-results-debug.html
             translation-report.json
           if-no-files-found: warn
