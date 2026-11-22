@@ -54,6 +54,11 @@ jobs:
       - name: Lint
         run: ./gradlew :app:lintDebug --no-daemon --stacktrace
 
+      - name: F-Droid metadata check
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check pyyaml
+          python3 scripts/check-fdroid-metadata.py
+
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
