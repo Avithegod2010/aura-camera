@@ -18,9 +18,4 @@ enum class PermissionState {
      * The permission is not granted and the user hasn't been asked for it.
      */
     NOT_GRANTED,
-
-    /**
-     * The user explicitly denied the permission.
-     */
-    DENIED,
 }

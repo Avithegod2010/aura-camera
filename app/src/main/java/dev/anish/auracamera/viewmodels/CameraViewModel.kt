@@ -781,20 +781,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             initialValue = preferencesRepository.whiteBalancePreset.value,
         )
 
-    /**
-     * Whether the user should be able to select a photo effect.
-     */
-    @androidx.annotation.OptIn(ExperimentalZeroShutterLag::class)
-    val isPhotoEffectButtonVisible = combine(
-        cameraConfiguration,
-        cameraMode,
-        photoCaptureMode,
-    ) { cameraConfiguration, cameraMode, photoCaptureMode ->
-        cameraMode == CameraMode.PHOTO &&
-                photoCaptureMode != ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG &&
-                cameraConfiguration.camera.supportedExtensionModes.size > 1
-    }
-
     // Video
 
     /**
@@ -815,19 +801,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             initialValue = preferencesRepository.videoQuality.value,
         )
 
-    val isVideoQualityButtonEnabled = combine(
-        camera,
-        cameraState,
-    ) { camera, cameraState ->
-        cameraState == CameraState.IDLE && camera.supportedVideoQualities.size > 1
-    }
-        .flowOn(Dispatchers.IO)
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(),
-            initialValue = false,
-        )
-
     /**
      * Video frame rate.
      */
@@ -844,29 +817,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(),
             initialValue = preferencesRepository.videoFrameRate.value,
-        )
-
-    val isVideoFrameRateButtonEnabled = combine(
-        cameraConfiguration,
-        cameraState,
-    ) { cameraConfiguration, cameraState ->
-        cameraState == CameraState.IDLE && when (cameraConfiguration) {
-            is CameraConfiguration.Video -> {
-                val videoQualityInfo = cameraConfiguration.camera.supportedVideoQualities[
-                    cameraConfiguration.videoQuality
-                ] ?: error("Video quality not supported")
-
-                videoQualityInfo.supportedFrameRates.size > 1
-            }
-
-            else -> false
-        }
-    }
-        .flowOn(Dispatchers.IO)
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(),
-            initialValue = false,
         )
 
     /**
@@ -887,23 +837,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             initialValue = preferencesRepository.videoDynamicRange.value,
         )
 
-    val isVideoDynamicRangeButtonEnabled = combine(
-        cameraConfiguration,
-        cameraState,
-    ) { cameraConfiguration, cameraState ->
-        cameraState == CameraState.IDLE && when (cameraConfiguration) {
-            is CameraConfiguration.Video -> {
-                val videoQualityInfo = cameraConfiguration.camera.supportedVideoQualities[
-                    cameraConfiguration.videoQuality
-                ] ?: error("Video quality not supported")
-
-                videoQualityInfo.supportedDynamicRanges.size > 1
-            }
-
-            else -> false
-        }
-    }
-
     /**
      * Video mic mode.
      */
@@ -918,13 +851,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
      * Video [Recording].
      */
     val videoRecording = MutableStateFlow<Recording?>(null)
-
-    val isVideoMicButtonEnabled = combine(
-        cameraState,
-        videoRecording,
-    ) { cameraState, videoRecording ->
-        cameraState == CameraState.IDLE || videoRecording?.isAudioSourceConfigured == true
-    }
 
     /**
      * Video recording duration.
@@ -1719,23 +1645,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             preferencesRepository.timerMode.value = it
         }
     }
-
-    /**
-     * Cycle the extension mode.
-     */
-    fun cycleExtensionMode() =
-        updateConfiguration<CameraConfiguration.Photo> { cameraConfiguration ->
-            val supportedExtensionModes = cameraConfiguration.camera.supportedExtensionModes
-            val extensionMode = supportedExtensionModes.toList().sorted().next(
-                cameraConfiguration.extensionMode
-            ) ?: error("No extension mode supported by the camera")
-
-            preferencesRepository.photoEffect.value = extensionMode
-
-            cameraConfiguration.copy(
-                extensionMode = extensionMode,
-            )
-        }
 
     /**
      * Select a specific photo effect.
