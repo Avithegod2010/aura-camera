@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTO FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">NINCS</string>
-    <string name="effect_night">ÉJSZAKA</string>
     <string name="effect_face_retouch">ARC RETUS</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">RÁCS KI</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">RÁCS φ</string>
     <string name="mic_off">MIKROFON KI</string>
     <string name="mic_on">MIKROFON BE</string>
-    <string name="settings">BEÁLLÍTÁSOK</string>
     <string name="app_permissions_toast">A jogosultságot a felhasználó nem adta meg.</string>
     <string name="camcorder_unsupported_toast">Nincs videófelvételt támogató kamera.</string>
     <string name="qr_copy_description">Másolás a vágólapra</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Szöveg</string>
     <string name="qr_upi_title">Válasszon alkalmazást a fizetéshez</string>
     <string name="qr_upi_content_description">Nyissa meg ezt az UPI linket a megfelelő alkalmazással, ha támogatott</string>
-    <string name="qr_uri_title">Egy URL megnyitása</string>
-    <string name="qr_uri_content_description">Nyissa meg ezt az URL-t a megfelelő alkalmazással, ha támogatott</string>
     <string name="qr_vin_title">Egy rendszám megkeresése</string>
     <string name="qr_vin_content_description">Keresse meg ezt a járműazonosító számot (VIN)</string>
     <string name="qr_wifi_title">Kapcsolódás ehhez a Wi-Fi hálózathoz</string>
     <string name="qr_wifi_content_description">Adja hozzá ezt a Wi-Fi hálózatot az ismert hálózatok listájához, és csatlakoztassa hozzá a készüléket</string>
-    <string name="title_activity_settings">Beállítások</string>
     <string name="general_header">Általános</string>
     <string name="photos_header">Fotók</string>
     <string name="video_header">Videó</string>

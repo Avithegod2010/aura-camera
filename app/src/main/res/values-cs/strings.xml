@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTOMATICKÉ FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">ŽÁDNÉ</string>
-    <string name="effect_night">NOC</string>
     <string name="effect_face_retouch">ÚPRAVA OBLIČEJE</string>
     <string name="effect_auto">AUTOMATICKY</string>
     <string name="grid_off">BEZ MŘÍŽKY</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">MŘÍŽKA φ</string>
     <string name="mic_off">VYPNOUT MIKROFON</string>
     <string name="mic_on">ZAPNOUT MIKROFON</string>
-    <string name="settings">NASTAVENÍ</string>
     <string name="app_permissions_toast">Uživatel neudělil oprávnění.</string>
     <string name="camcorder_unsupported_toast">Žádná kamera nepodporuje nahrávání videa.</string>
     <string name="qr_copy_description">Zkopírovat do schránky</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Text</string>
     <string name="qr_upi_title">Vyberte aplikaci pro platbu</string>
     <string name="qr_upi_content_description">Otevřete tento odkaz UPI pomocí příslušné aplikace, pokud je podporována.</string>
-    <string name="qr_uri_title">Otevřít URL</string>
-    <string name="qr_uri_content_description">Otevřete tuto adresu URL s příslušnou aplikací, pokud je podporována</string>
     <string name="qr_vin_title">Vyhledat VIN</string>
     <string name="qr_vin_content_description">Vyhledat toto identifikační číslo vozidla (VIN)</string>
     <string name="qr_wifi_title">Připojit k této Wi-Fi síti</string>
     <string name="qr_wifi_content_description">Přidejte tuto síť Wi-Fi do seznamu známých sítí a připojte k ní zařízení</string>
-    <string name="title_activity_settings">Nastavení</string>
     <string name="general_header">Obecné</string>
     <string name="photos_header">Fotky</string>
     <string name="video_header">Videa</string>

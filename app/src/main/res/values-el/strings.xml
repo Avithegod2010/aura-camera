@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTO FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">ΚΑΝΕΝΑ</string>
-    <string name="effect_night">ΝΥΧΤΑ</string>
     <string name="effect_face_retouch">ΡΕΤΟΥΣ ΠΡΟΣΩΠΟΥ</string>
     <string name="effect_auto">ΑΥΤΟΜΑΤΟ</string>
     <string name="grid_off">ΠΛΕΓΜΑ OFF</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">ΠΛΕΓΜΑ φ</string>
     <string name="mic_off">ΜΙΚΡΟΦΩΝΟ OFF</string>
     <string name="mic_on">ΜΙΚΡΟΦΩΝΟ ON</string>
-    <string name="settings">ΡΥΘΜΙΣΕΙΣ</string>
     <string name="app_permissions_toast">Οι άδειες δε χορηγήθηκαν από το χρήστη.</string>
     <string name="camcorder_unsupported_toast">Καμία κάμερα δεν υποστηρίζει εγγραφή βίντεο.</string>
     <string name="qr_copy_description">Αντιγραφή στο πρόχειρο</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Κείμενο</string>
     <string name="qr_upi_title">Επιλέξτε εφαρμογή για πληρωμή</string>
     <string name="qr_upi_content_description">Άνοιγμα συνδέσμου UPI με την κατάλληλη εφαρμογή εφόσον υποστηρίζεται</string>
-    <string name="qr_uri_title">Άνοιγμα URL</string>
-    <string name="qr_uri_content_description">Άνοιγμα αυτής της διεύθυνσης URL με την κατάλληλη εφαρμογή εάν υποστηρίζεται</string>
     <string name="qr_vin_title">Αναζήτηση VIN</string>
     <string name="qr_vin_content_description">Αναζήτηση αυτού του αριθμού αναγνώρισης οχήματος (VIN)</string>
     <string name="qr_wifi_title">Σύνδεση σε αυτό το δίκτυο Wi-Fi</string>
     <string name="qr_wifi_content_description">Προσθέστε αυτό το δίκτυο Wi-Fi στη λίστα γνωστών δικτύων και συνδέστε τη συσκευή σε αυτό</string>
-    <string name="title_activity_settings">Ρυθμίσεις</string>
     <string name="general_header">Γενικές</string>
     <string name="photos_header">Φωτογραφίες</string>
     <string name="video_header">Βίντεο</string>

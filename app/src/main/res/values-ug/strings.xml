@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">ئاپتوماتىك FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">يوق</string>
-    <string name="effect_night">كېچە</string>
     <string name="effect_face_retouch">چىراي گۈزەللەشتۈرۈش</string>
     <string name="effect_auto">ئاپتوماتىك</string>
     <string name="grid_off">تور تاقاق</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">φ تور</string>
     <string name="mic_off">مىكروفون تاقاق</string>
     <string name="mic_on">مىكروفون ئوچۇق</string>
-    <string name="settings">تەڭشەك</string>
     <string name="app_permissions_toast">ئىشلەتكۈچى ئىجازەت بەرمىگەن.</string>
     <string name="camcorder_unsupported_toast">سىنغا ئېلىشنى قوللايدىغان كامېرا يوق.</string>
     <string name="qr_copy_description">چاپلاش تاختىسىغا كۆچۈر</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">تېكىست</string>
     <string name="qr_upi_title">چىقىم ئەپ تاللىنىدۇ</string>
     <string name="qr_upi_content_description">ئەگەر قوللىسا مۇناسىپ ئەپتە UPI ئۇلانمىنى ئاچىدۇ</string>
-    <string name="qr_uri_title">تور ئادرېسىنى ئاچ</string>
-    <string name="qr_uri_content_description">ئەگەر قوللىسا مۇناسىپ ئەپتە بۇ تور ئادرېسىنى ئاچىدۇ</string>
     <string name="qr_vin_title">VIN ئىزدە</string>
     <string name="qr_vin_content_description">قاتناش ۋاسىتىسى پەرقلەندۈرۈش نومۇرى (VIN) نى ئىزدەيدۇ</string>
     <string name="qr_wifi_title">بۇ Wi-Fi تورىغا باغلان</string>
     <string name="qr_wifi_content_description">بۇ Wi-Fi نى تونۇش تور تىزىمىغا قوشۇپ ئۈسكۈنىنى باغلايدۇ.</string>
-    <string name="title_activity_settings">تەڭشەك</string>
     <string name="general_header">ئادەتتىكى</string>
     <string name="photos_header">سۈرەتلەر</string>
     <string name="video_header">سىن</string>

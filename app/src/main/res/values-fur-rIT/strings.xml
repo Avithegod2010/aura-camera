@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">NISSUN</string>
-    <string name="effect_night">GNOT</string>
     <string name="effect_face_retouch">RITOCJADE DE MUSE</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">GRIDELE OFF</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">GRIDELE φ</string>
     <string name="mic_off">MICROFON OFF</string>
     <string name="mic_on">MICROFON ON</string>
-    <string name="settings">IMPOSTAZIONS</string>
     <string name="app_permissions_toast">L\'utent nol concêt i permès.</string>
     <string name="camcorder_unsupported_toast">Nissune fotocjamare e supuarte la regjistrazion video.</string>
     <string name="qr_copy_description">Copie intes notis</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Test</string>
     <string name="qr_upi_title">Sielç la aplicazion par paiâ</string>
     <string name="qr_upi_content_description">Vierç chest colegament UPI cu la aplicazion adate se supuartât</string>
-    <string name="qr_uri_title">Vierç URL</string>
-    <string name="qr_uri_content_description">Vierç chest URL cu la aplicazion adate se supuartât</string>
     <string name="qr_vin_title">Cîr VIN</string>
     <string name="qr_vin_content_description">Cîr chest Numar di Identificazion di Veicul (VIN)</string>
     <string name="qr_wifi_title">Coleghiti a cheste rêt Wi-Fi</string>
     <string name="qr_wifi_content_description">Zonte cheste rêt Wi-Fi ae liste des rêts cognossudis e conet il dispositîf a chê rêt</string>
-    <string name="title_activity_settings">Impostazions</string>
     <string name="general_header">Gjenerâls</string>
     <string name="photos_header">Fotos</string>
     <string name="video_header">Video</string>

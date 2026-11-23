@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">CAP</string>
-    <string name="effect_night">NIT</string>
     <string name="effect_face_retouch">RETOC FACIAL</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">GRAELLA DESACTIVADA</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">GRAELLA φ</string>
     <string name="mic_off">MICRÒFON DESACTIVAT</string>
     <string name="mic_on">MICRÒFON ACTIVAT</string>
-    <string name="settings">CONFIGURACIÓ</string>
     <string name="app_permissions_toast">Permisos no concedits per l\'usuari.</string>
     <string name="camcorder_unsupported_toast">Cap càmera admet la gravació de vídeo.</string>
     <string name="qr_copy_description">Copia al porta-retalls</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Text</string>
     <string name="qr_upi_title">Trieu una aplicació per pagar</string>
     <string name="qr_upi_content_description">Obre aquest enllaç UPI amb l\'aplicació adequada si s\'admet</string>
-    <string name="qr_uri_title">Obre l\'enllaç</string>
-    <string name="qr_uri_content_description">Obre aquesta URL amb l\'aplicació adequada si s\'admet</string>
     <string name="qr_vin_title">Cerca el VIN</string>
     <string name="qr_vin_content_description">Cerca aquest número d\'identificació del vehicle (VIN)</string>
     <string name="qr_wifi_title">Connecta a aquesta xarxa Wi-Fi</string>
     <string name="qr_wifi_content_description">Afegeix aquesta xarxa Wi-Fi a la llista de xarxes conegudes i connecteu-hi el dispositiu</string>
-    <string name="title_activity_settings">Configuració</string>
     <string name="general_header">General</string>
     <string name="photos_header">Fotos</string>
     <string name="video_header">Vídeo</string>

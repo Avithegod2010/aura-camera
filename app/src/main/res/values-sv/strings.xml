@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTO FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g>FPS</string>
     <string name="effect_none">INGEN</string>
-    <string name="effect_night">NATT</string>
     <string name="effect_face_retouch">Ansiktsretuschering</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">RUTNÄT AV</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">Gyllene snittet</string>
     <string name="mic_off">MIC AV</string>
     <string name="mic_on">MIC PÅ</string>
-    <string name="settings">INSTÄLLNINGAR</string>
     <string name="app_permissions_toast">Behörigheter som inte beviljas av användaren.</string>
     <string name="camcorder_unsupported_toast">Ingen kamera stöder videoinspelning.</string>
     <string name="qr_copy_description">Kopiera till urklipp</string>
@@ -47,7 +45,6 @@
     <string name="qr_tel_title">Ring telefonnummer</string>
     <string name="qr_text">Text</string>
     <string name="qr_wifi_title">Anslut till detta Wi\u2011Fi\u2011nätverk</string>
-    <string name="title_activity_settings">Inställningar</string>
     <string name="general_header">Generellt</string>
     <string name="photos_header">Foton</string>
     <string name="video_header">Video</string>

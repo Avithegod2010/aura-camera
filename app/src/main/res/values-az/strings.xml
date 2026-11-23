@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AVTO FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">YOXDUR</string>
-    <string name="effect_night">GECƏ</string>
     <string name="effect_face_retouch">ÜZ RETUŞU</string>
     <string name="effect_auto">AVTO</string>
     <string name="grid_off">TOR BAĞLIDIR</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">TOR φ</string>
     <string name="mic_off">MİKRF BAĞLIDIR</string>
     <string name="mic_on">MİKRF AÇIQDIR</string>
-    <string name="settings">AYARLAR</string>
     <string name="app_permissions_toast">İstifadəçi izinləri vermədi.</string>
     <string name="camcorder_unsupported_toast">Heç bir kamera videoyazını dəstəkləmir.</string>
     <string name="qr_copy_description">Lövhəyə kopyala</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Mətn</string>
     <string name="qr_upi_title">Ödəniş ediləcək tətbiqi seçin</string>
     <string name="qr_upi_content_description">Dəstəklənirsə bu UPI keçidini uyğun tətbiqlə aç</string>
-    <string name="qr_uri_title">URL-ni aç</string>
-    <string name="qr_uri_content_description">Dəstəklənirsə bu URL-ni uyğun tətbiqlə aç</string>
     <string name="qr_vin_title">VIN axtar</string>
     <string name="qr_vin_content_description">Bu Nəqliyyat İdentifikasiya Nömrəsini (VIN) axtar</string>
     <string name="qr_wifi_title">Bu Wi-Fi şəbəkəsinə bağlan</string>
     <string name="qr_wifi_content_description">Bu Wi-Fi şəbəkəsini bilinən şəbəkələr siyahısına əlavə edin və cihazı bu şəbəkəyə bağlayın</string>
-    <string name="title_activity_settings">Ayarlar</string>
     <string name="general_header">Ümumi</string>
     <string name="photos_header">Fotolar</string>
     <string name="video_header">Video</string>

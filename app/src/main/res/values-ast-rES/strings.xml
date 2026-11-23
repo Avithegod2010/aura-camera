@@ -20,7 +20,6 @@
     <string name="video_framerate_auto">FPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">NADA</string>
-    <string name="effect_night">NUECHE</string>
     <string name="effect_face_retouch">RETOQUE FACIAL</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">ENSIN REXÁU</string>
@@ -29,7 +28,6 @@
     <string name="grid_on_goldenratio">REXÁU φ</string>
     <string name="mic_off">MIC NON</string>
     <string name="mic_on">MIC SÍ</string>
-    <string name="settings">CONFIGURACIÓN</string>
     <string name="app_permissions_toast">L\'usuariu nun concedió los permisos.</string>
     <string name="camcorder_unsupported_toast">Nun hai nenguna cámara que seya compatible cola grabación de vídeos.</string>
     <string name="qr_copy_description">Copiar nel cartafueyu</string>
@@ -50,10 +48,8 @@
     <string name="qr_sms_title">Unviar un SMS nuevu</string>
     <string name="qr_text">Testu</string>
     <string name="qr_upi_title">Escoyer una aplicación pa pagar</string>
-    <string name="qr_uri_title">Abrir la URL</string>
     <string name="qr_vin_title">Buscar el VIN</string>
     <string name="qr_wifi_title">Conectase a esta rede Wi-Fi</string>
-    <string name="title_activity_settings">Configuración</string>
     <string name="general_header">Xeneral</string>
     <string name="photos_header">Semeyes</string>
     <string name="video_header">Vídeos</string>

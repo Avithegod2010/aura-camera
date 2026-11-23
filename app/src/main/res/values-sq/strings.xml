@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTO FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">ASNJË</string>
-    <string name="effect_night">NATË</string>
     <string name="effect_face_retouch">FYTYRE RETUSH</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">Pa RRJETË</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">RRJETË φ</string>
     <string name="mic_off">MIC FIKUR</string>
     <string name="mic_on">MIX NDEZUR</string>
-    <string name="settings">CILËSIMET</string>
     <string name="app_permissions_toast">Lejet nuk janë dhënë nga përdoruesi.</string>
     <string name="camcorder_unsupported_toast">Asnjë kamer nuk mundëson regjistrimin e videos.</string>
     <string name="qr_copy_description">Kopjo në \'clipboard\'</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Tekst</string>
     <string name="qr_upi_title">Zgjidh aplikacionin për të paguar</string>
     <string name="qr_upi_content_description">Hapni këtë lidhje UPI me aplikacionin e duhur nëse mbështetet</string>
-    <string name="qr_uri_title">Hap URL</string>
-    <string name="qr_uri_content_description">Hapeni këtë URL me aplikacionin e duhur nëse mbështetet</string>
     <string name="qr_vin_title">Kërko VIN</string>
     <string name="qr_vin_content_description">Kërkoni këtë numër identifikimi të automjetit (VIN)</string>
     <string name="qr_wifi_title">Lidhu me këtë rrjet Wi-Fi</string>
     <string name="qr_wifi_content_description">Shtoni këtë rrjet Wi-Fi në listën e rrjeteve të njohura dhe lidhni pajisjen me të</string>
-    <string name="title_activity_settings">Cilësimet</string>
     <string name="general_header">Të përgjithshme</string>
     <string name="photos_header">Fotografitë</string>
     <string name="video_header">Video</string>

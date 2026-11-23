@@ -16,13 +16,11 @@
     <string name="timer_10">計時 10 秒</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">無</string>
-    <string name="effect_night">夜景</string>
     <string name="effect_auto">自動</string>
     <string name="grid_off">網格關</string>
     <string name="grid_on_3">3x3 網格</string>
     <string name="grid_on_4">4x4 網格</string>
     <string name="grid_on_goldenratio">φ 網格</string>
-    <string name="settings">設定</string>
     <string name="app_permissions_toast">使用者未授予權限。</string>
     <string name="qr_icon_description">圖示</string>
     <string name="qr_share_description">分享</string>

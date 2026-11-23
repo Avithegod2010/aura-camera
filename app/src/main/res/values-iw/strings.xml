@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">אוטמטי FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">ללא</string>
-    <string name="effect_night">לילה</string>
     <string name="effect_face_retouch">ריטוש פנים</string>
     <string name="effect_auto">אוטומטי</string>
     <string name="grid_off">כיבוי רשת</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">רשת φ</string>
     <string name="mic_off">מיקרופון כבוי</string>
     <string name="mic_on">מיקרופון פעיל</string>
-    <string name="settings">הגדרות</string>
     <string name="app_permissions_toast">לא נתנו הרשאות על ידי המשתמש</string>
     <string name="camcorder_unsupported_toast">אין מצלמה שתומכת בהקלטת וידאו</string>
     <string name="qr_copy_description">העתקה ללוח</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">טקסט</string>
     <string name="qr_upi_title">בחירת יישום לתשלום</string>
     <string name="qr_upi_content_description">פתיחת קישור UPI זה, ביישום המתאים. באם נתמך</string>
-    <string name="qr_uri_title">פתיחת קישור</string>
-    <string name="qr_uri_content_description">פתיחת קישור זה ביישום המתאים, באם נתמך</string>
     <string name="qr_vin_title">חיפוש VIN</string>
     <string name="qr_vin_content_description">איתור מספר זיהוי רכב (VIN) זה</string>
     <string name="qr_wifi_title">התחברות לרשת Wi-Fi זו</string>
     <string name="qr_wifi_content_description">הוספת רשת Wi-Fi זו לרשימת הרשתות המוכרות וחיבור המכשיר אליה</string>
-    <string name="title_activity_settings">הגדרות</string>
     <string name="general_header">כללי</string>
     <string name="photos_header">תמונות</string>
     <string name="video_header">וידאו</string>

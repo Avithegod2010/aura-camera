@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS 자동</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">없음</string>
-    <string name="effect_night">야간</string>
     <string name="effect_face_retouch">얼굴 보정</string>
     <string name="effect_auto">자동</string>
     <string name="grid_off">격자 꺼짐</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">φ 격자</string>
     <string name="mic_off">마이크 꺼짐</string>
     <string name="mic_on">마이크 켜짐</string>
-    <string name="settings">설정</string>
     <string name="app_permissions_toast">사용자에 의해 권한이 허용되어 있지 않습니다.</string>
     <string name="camcorder_unsupported_toast">동영상 녹화를 지원하는 카메라가 없습니다.</string>
     <string name="qr_copy_description">클립보드에 복사</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">텍스트</string>
     <string name="qr_upi_title">결제 앱 선택</string>
     <string name="qr_upi_content_description">이 UPI 링크를 지원하는 앱을 사용하여 열기</string>
-    <string name="qr_uri_title">URL 열기</string>
-    <string name="qr_uri_content_description">이 URL을 지원하는 앱을 사용하여 열기</string>
     <string name="qr_vin_title">VIN 검색</string>
     <string name="qr_vin_content_description">이 차대번호(VIN) 검색</string>
     <string name="qr_wifi_title">이 Wi-Fi 네트워크에 연결</string>
     <string name="qr_wifi_content_description">이 Wi-Fi에 네트워크에 연결하고 알려진 네트워크 목록에 추가</string>
-    <string name="title_activity_settings">설정</string>
     <string name="general_header">일반</string>
     <string name="photos_header">사진</string>
     <string name="video_header">동영상</string>

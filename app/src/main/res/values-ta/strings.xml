@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">தன் FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">ஏதுமில்லை</string>
-    <string name="effect_night">இரவு</string>
     <string name="effect_face_retouch">முகமெருகு ஏற்றுக</string>
     <string name="effect_auto">தன்னியக்கம்</string>
     <string name="grid_off">கட்டம் இலது</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">கட்டம் φ</string>
     <string name="mic_off">ஒலிவாங்கி இலது</string>
     <string name="mic_on">ஒலிவாங்கி உளது</string>
-    <string name="settings">அமைப்புகள்</string>
     <string name="app_permissions_toast">பயனரால் இசைவளிப்படவில்லை.</string>
     <string name="camcorder_unsupported_toast">நிகழ்படப் பதிவை ஒத்துழைக்கும் படமி இல்லை.</string>
     <string name="qr_copy_description">பிடிபலகைக்குப் படியெடுக்க</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">உரை</string>
     <string name="qr_upi_title">பணம் செலுத்த செயலியைத் தேர்வுசெய்க</string>
     <string name="qr_upi_content_description">ஒத்துழைக்கப்பட்டால், பொருத்தமான செயலியுடன் இந்த UPI இணைப்பைத் திறக்க</string>
-    <string name="qr_uri_title">உரலியைத் திறக்க</string>
-    <string name="qr_uri_content_description">ஒத்துழைக்கப்பட்டால், பொருத்தமான செயலியுடன் இந்த உரலியைத் திறக்க</string>
     <string name="qr_vin_title">VIN ஐத் தேடுக</string>
     <string name="qr_vin_content_description">இந்த ஊர்தி அடையாள எண்ணைத் தேடுக (VIN)</string>
     <string name="qr_wifi_title">இந்த அருகலை பிணையத்துடன் இணைக்க</string>
     <string name="qr_wifi_content_description">இந்த அருகலை பிணையத்தை அறியப்பட்ட பிணையங்கள் பட்டியலில் சேர்த்து, அதனுடன் கருவியை இணைக்க</string>
-    <string name="title_activity_settings">அமைப்புகள்</string>
     <string name="general_header">பொது</string>
     <string name="photos_header">ஒளிப்படங்கள்</string>
     <string name="video_header">காணொளி</string>

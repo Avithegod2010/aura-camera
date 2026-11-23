@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">فڕەیمی خۆکار (AUTO FPS)</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">بێ کاریگەری</string>
-    <string name="effect_night">دۆخی شەو</string>
     <string name="effect_face_retouch">جوانکاریی دەموچاو</string>
     <string name="effect_auto">خۆکار</string>
     <string name="grid_off">هێڵی هاوکار ناچالاکە</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">ڕێژەی زێڕین (φ)</string>
     <string name="mic_off">مایکرۆفۆن ناچالاکە</string>
     <string name="mic_on">مایکرۆفۆن چالاکە</string>
-    <string name="settings">ڕێکخستنەکان</string>
     <string name="app_permissions_toast">ڕێپێدانەکان لەلایەن بەکارهێنەرەوە نەدراون.</string>
     <string name="camcorder_unsupported_toast">هیچ کامێرایەک پاڵپشتیی تۆمارکردنی ڤیدیۆ ناکات.</string>
     <string name="qr_copy_description">کۆپیکردن بۆ حافیزە</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">دەق</string>
     <string name="qr_upi_title">بەرنامەیەک هەڵبژێرە بۆ پارەدان</string>
     <string name="qr_upi_content_description">کردنەوەی بەستەری UPI بە بەرنامەیەکی گونجاو</string>
-    <string name="qr_uri_title">کردنەوەی بەستەر (URL)</string>
-    <string name="qr_uri_content_description">کردنەوەی ئەم بەستەرە بە بەرنامەیەکی گونجاو</string>
     <string name="qr_vin_title">گەڕان بەدوای VIN</string>
     <string name="qr_vin_content_description">گەڕان بەدوای ناسنامەی ئەم ئۆتۆمبێلە (VIN)</string>
     <string name="qr_wifi_title">بەستنەوە بەم تۆڕی Wi-Fiیە</string>
     <string name="qr_wifi_content_description">زیادکردنی ئەم تۆڕە بۆ لیستی تۆڕە ناسراوەکان و پەیوەستبوونی ئامێرەکە پێیەوە</string>
-    <string name="title_activity_settings">ڕێکخستنەکان</string>
     <string name="general_header">گشتی</string>
     <string name="photos_header">وێنەکان</string>
     <string name="video_header">ڤیدیۆ</string>

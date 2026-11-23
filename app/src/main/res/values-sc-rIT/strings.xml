@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">NISSUNU</string>
-    <string name="effect_night">NOTE</string>
     <string name="effect_face_retouch">RITOCU DE SA CARA</string>
     <string name="effect_auto">AUTOMÀTICU</string>
     <string name="grid_off">GRÌGLIA ISTUDADA</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">GRÌGLIA φ</string>
     <string name="mic_off">MICRÒFONU ISTUDADU</string>
     <string name="mic_on">MICRÒFONU ALLUTU</string>
-    <string name="settings">CUNFIGURATZIONES</string>
     <string name="app_permissions_toast">S\'utente no at donadu permissos.</string>
     <string name="camcorder_unsupported_toast">Nissuna videocàmera permitit sa registratzione de vìdeu.</string>
     <string name="qr_copy_description">Còpia in punta de billete</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Testu</string>
     <string name="qr_upi_title">Sèbera un\'aplicatzione pro is pagamentos</string>
     <string name="qr_upi_content_description">Aberi custu ligòngiu UPI cun s\'aplicatzione adeguada si est cumpatìbile</string>
-    <string name="qr_uri_title">Aberi s\'URL</string>
-    <string name="qr_uri_content_description">Aberi custu URL cun s\'aplicatzione adeguada si est cumpatìbile</string>
     <string name="qr_vin_title">Chirca su VIN</string>
     <string name="qr_vin_content_description">Chirca custu nùmeru de identificatzione de vetura (VIN)</string>
     <string name="qr_wifi_title">Connete·ti a custa rete Wi-Fi</string>
     <string name="qr_wifi_content_description">Agiunghe custa rete Wi-Fi a sa lista de retes connotas e connete su dispositivu</string>
-    <string name="title_activity_settings">Cunfiguratziones</string>
     <string name="general_header">Generale</string>
     <string name="photos_header">Fotografias</string>
     <string name="video_header">Vìdeu</string>

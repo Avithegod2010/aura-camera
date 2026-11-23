@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">自動 FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">無</string>
-    <string name="effect_night">夜景</string>
     <string name="effect_face_retouch">美顏</string>
     <string name="effect_auto">自動</string>
     <string name="grid_off">無格線</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">φ</string>
     <string name="mic_off">麥克風關閉</string>
     <string name="mic_on">麥克風開啟</string>
-    <string name="settings">設定</string>
     <string name="app_permissions_toast">使用者未授予權限。</string>
     <string name="camcorder_unsupported_toast">沒有支援影片錄製的鏡頭。</string>
     <string name="qr_copy_description">複製到剪貼簿</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">文字</string>
     <string name="qr_upi_title">選擇應用程式進行付款</string>
     <string name="qr_upi_content_description">使用適當的應用程式（若支援）開啟此 UPI 連結</string>
-    <string name="qr_uri_title">開啟 URL</string>
-    <string name="qr_uri_content_description">使用適當的應用程式（若支援）開啟此 URL</string>
     <string name="qr_vin_title">搜尋 VIN</string>
     <string name="qr_vin_content_description">搜尋此車輛識別號碼 (VIN)</string>
     <string name="qr_wifi_title">連線至此 Wi-Fi 網路</string>
     <string name="qr_wifi_content_description">新增此 Wi-Fi 網路至已知網路清單並將裝置連線至該網路</string>
-    <string name="title_activity_settings">設定</string>
     <string name="general_header">一般</string>
     <string name="photos_header">相片</string>
     <string name="video_header">影片</string>

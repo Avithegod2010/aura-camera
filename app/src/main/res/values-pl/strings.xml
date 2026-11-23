@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTOMATYCZNE Kl/s</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> Kl/s</string>
     <string name="effect_none">BRAK</string>
-    <string name="effect_night">NOC</string>
     <string name="effect_face_retouch">RETUSZ TWARZY</string>
     <string name="effect_auto">AUTOMATYCZNY</string>
     <string name="grid_off">SIATKA WYŁ.</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">SIATKA φ</string>
     <string name="mic_off">MIK WYŁ.</string>
     <string name="mic_on">MIK WŁ.</string>
-    <string name="settings">USTAWIENIA</string>
     <string name="app_permissions_toast">Uprawnienia nie zostały przyznane przez użytkownika.</string>
     <string name="camcorder_unsupported_toast">Żaden aparat nie obsługuje nagrywania wideo.</string>
     <string name="qr_copy_description">Skopiuj do schowka</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Tekst</string>
     <string name="qr_upi_title">Wybierz aplikację do wykonania płatności</string>
     <string name="qr_upi_content_description">Otwórz ten adres UPI za pomocą odpowiedniej aplikacji, jeśli jest obsługiwany</string>
-    <string name="qr_uri_title">Otwórz adres URL</string>
-    <string name="qr_uri_content_description">Otwórz ten adres URL za pomocą odpowiedniej aplikacji, jeśli jest obsługiwany</string>
     <string name="qr_vin_title">Wyszukaj VIN</string>
     <string name="qr_vin_content_description">Sprawdzenie tego numeru identyfikacyjnego pojazdu (VIN)</string>
     <string name="qr_wifi_title">Połącz z tą siecią Wi-Fi</string>
     <string name="qr_wifi_content_description">Dodaj tę sieć Wi-Fi do listy znanych sieci i połącz z nią urządzenie</string>
-    <string name="title_activity_settings">Ustawienia</string>
     <string name="general_header">Ogólne</string>
     <string name="photos_header">Zdjęcia</string>
     <string name="video_header">Wideo</string>

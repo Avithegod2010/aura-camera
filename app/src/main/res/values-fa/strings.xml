@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">فریم خودکار</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> فریم</string>
     <string name="effect_none">هیچ</string>
-    <string name="effect_night">شب</string>
     <string name="effect_face_retouch">روتوش صورت</string>
     <string name="effect_auto">خودکار</string>
     <string name="grid_off">خطوط جدولی خاموش</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">خطوط جدولی φ</string>
     <string name="mic_off">میکروفون خاموش</string>
     <string name="mic_on">با میکروفون</string>
-    <string name="settings">تنظیمات</string>
     <string name="app_permissions_toast">مجوز توسط کاربر داده نشد.</string>
     <string name="camcorder_unsupported_toast">هیچ دوربینی از فیلمبرداری پشتیبانی نمی کند.</string>
     <string name="qr_copy_description">رونوشت به بریده‌دان</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">متن</string>
     <string name="qr_upi_title">انتخاب برنامه برای پرداخت</string>
     <string name="qr_upi_content_description">در صورت پشتیبانی، این پیوند UPI را با برنامه مناسب باز کنید</string>
-    <string name="qr_uri_title">باز کردن نشانی</string>
-    <string name="qr_uri_content_description">در صورت پشتیبانی، این نشانی اینترنتی را با برنامه مناسب باز کنید</string>
     <string name="qr_vin_title">جستجوی شماره خودرو</string>
     <string name="qr_vin_content_description">جستجوی شماره شناسایی خودرو (VIN)</string>
     <string name="qr_wifi_title">به این شبکه Wi-Fi متصل شوید</string>
     <string name="qr_wifi_content_description">این شبکه Wi-Fi را به لیست شبکه های شناخته شده اضافه کنید و دستگاه را به آن متصل کنید</string>
-    <string name="title_activity_settings">تنظیمات</string>
     <string name="general_header">عمومی</string>
     <string name="photos_header">تصاویر</string>
     <string name="video_header">ویدیو</string>

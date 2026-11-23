@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">自动帧率</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">无</string>
-    <string name="effect_night">夜景</string>
     <string name="effect_face_retouch">美颜</string>
     <string name="effect_auto">自动</string>
     <string name="grid_off">无网格</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">φ 网格</string>
     <string name="mic_off">关闭麦克风</string>
     <string name="mic_on">开启麦克风</string>
-    <string name="settings">设置</string>
     <string name="app_permissions_toast">用户没有授予权限。</string>
     <string name="camcorder_unsupported_toast">不支持视频录制。</string>
     <string name="qr_copy_description">复制到剪贴板</string>
@@ -60,14 +58,11 @@
     <string name="qr_text">文本</string>
     <string name="qr_upi_title">选择用于支付的应用</string>
     <string name="qr_upi_content_description">在可用的情况下，使用支持的应用打开UPI链接</string>
-    <string name="qr_uri_title">打开网址</string>
-    <string name="qr_uri_content_description">如果支持的话，用适当的应用程序打开此网址</string>
     <string name="qr_vin_title">查找 VIN</string>
     <string name="qr_vin_content_description">通过车辆识别编号 (VIN) 进行查找</string>
     <string name="qr_wifi_title">连接到此 Wi-Fi 网络
 </string>
     <string name="qr_wifi_content_description">将此 Wi-Fi 网络添加到已知网络列表并连接到设备</string>
-    <string name="title_activity_settings">设置</string>
     <string name="general_header">常规</string>
     <string name="photos_header">照片</string>
     <string name="video_header">视频</string>

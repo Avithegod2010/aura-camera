@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FF/E AWTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> Ff/e</string>
     <string name="effect_none">DIM</string>
-    <string name="effect_night">NOS</string>
     <string name="effect_face_retouch">ATGYFFWRDD WYNEB</string>
     <string name="effect_auto">AWTO</string>
     <string name="grid_off">GRID I FFWRDD</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">GRID φ</string>
     <string name="mic_off">MEIC I FFWRDD</string>
     <string name="mic_on">MEIC YMLAEN</string>
-    <string name="settings">GOSODIADAU</string>
     <string name="app_permissions_toast">Ni roddwyd caniatâd gan y defnyddiwr.</string>
     <string name="camcorder_unsupported_toast">Does dim camera yn gallu recordio fideo.</string>
     <string name="qr_copy_description">Copïo i\'r clipfwrdd</string>
@@ -59,13 +57,10 @@
     <string name="qr_text">Testun</string>
     <string name="qr_upi_title">Dewis ap i dalu</string>
     <string name="qr_upi_content_description">Agor y ddolen UPI hon gydag ap priodol os gefnogir</string>
-    <string name="qr_uri_title">Agor URL</string>
-    <string name="qr_uri_content_description">Agor yr URL hwn gydag ap priodol os gefnogir</string>
     <string name="qr_vin_title">Chwilio VIN</string>
     <string name="qr_vin_content_description">Chwilio\'r Rhif Adnabod Cerbyd (VIN) hwn</string>
     <string name="qr_wifi_title">Cysylltu â\'r rhwydwaith Wi-Fi hwn</string>
     <string name="qr_wifi_content_description">Ychwanegu\'r rhwydwaith Wi-Fi hwn i\'r rhestr o rwydweithiau hysbys a chysylltu\'r ddyfais ato</string>
-    <string name="title_activity_settings">Gosodiadau</string>
     <string name="general_header">Cyffredinol</string>
     <string name="photos_header">Lluniau</string>
     <string name="video_header">Fideo</string>

@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">KEINER</string>
-    <string name="effect_night">NACHTAUFNAHME</string>
     <string name="effect_face_retouch">GESICHTSRETUSCHE</string>
     <string name="effect_auto">AUTOMATISCH</string>
     <string name="grid_off">RASTER AUS</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">RASTER GOLDENER SCHNITT</string>
     <string name="mic_off">MIKROFON AUS</string>
     <string name="mic_on">MIKROFON EIN</string>
-    <string name="settings">EINSTELLUNGEN</string>
     <string name="app_permissions_toast">Berechtigung vom Nutzer nicht erteilt.</string>
     <string name="camcorder_unsupported_toast">Keine Kamera mit Videounterstützung vorhanden.</string>
     <string name="qr_copy_description">In die Zwischenablage kopieren</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Text</string>
     <string name="qr_upi_title">App zum Bezahlen auswählen</string>
     <string name="qr_upi_content_description">UPI-Link mit der entsprechenden App öffnen, falls dies unterstützt wird</string>
-    <string name="qr_uri_title">URL öffnen</string>
-    <string name="qr_uri_content_description">Diese URL mit der entsprechenden App öffnen, wenn dies unterstützt wird</string>
     <string name="qr_vin_title">VIN suchen</string>
     <string name="qr_vin_content_description">Diese Fahrzeug-Identifikationsnummer (VIN) suchen</string>
     <string name="qr_wifi_title">Mit diesem WLAN-Netzwerk verbinden</string>
     <string name="qr_wifi_content_description">Dieses WLAN-Netzwerk zu der Liste der bekannten Netzwerke hinzufügen und das Gerät damit verbinden</string>
-    <string name="title_activity_settings">Einstellungen</string>
     <string name="general_header">Allgemein</string>
     <string name="photos_header">Fotos</string>
     <string name="video_header">Video</string>

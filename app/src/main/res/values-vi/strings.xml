@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS TỰ ĐỘNG</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">KHÔNG CÓ</string>
-    <string name="effect_night">ĐÊM</string>
     <string name="effect_face_retouch">CHỈNH SỬA KHUÔN MẶT</string>
     <string name="effect_auto">TỰ ĐỘNG</string>
     <string name="grid_off">TẮT LƯỚI</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">LƯỚI φ</string>
     <string name="mic_off">TẮT MIC</string>
     <string name="mic_on">BẬT MIC</string>
-    <string name="settings">CÀI ĐẶT</string>
     <string name="app_permissions_toast">Quyền không được cấp bởi người dùng.</string>
     <string name="camcorder_unsupported_toast">Không có máy ảnh nào hỗ trợ quay phim.</string>
     <string name="qr_copy_description">Sao chép vào bộ nhớ tạm</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Văn bản</string>
     <string name="qr_upi_title">Chọn ứng dụng để thanh toán</string>
     <string name="qr_upi_content_description">Mở liên kết UPI này bằng ứng dụng thích hợp nếu được hỗ trợ</string>
-    <string name="qr_uri_title">Mở URL</string>
-    <string name="qr_uri_content_description">Mở URL này bằng ứng dụng thích hợp nếu được hỗ trợ</string>
     <string name="qr_vin_title">Tra cứu số VIN</string>
     <string name="qr_vin_content_description">Tra cứu số nhận dạng xe (VIN) này</string>
     <string name="qr_wifi_title">Kết nối với mạng Wi-Fi này</string>
     <string name="qr_wifi_content_description">Thêm mạng Wi-Fi này vào danh sách các mạng đã biết và kết nối thiết bị với mạng đó</string>
-    <string name="title_activity_settings">Cài đặt</string>
     <string name="general_header">Tổng quan</string>
     <string name="photos_header">Ảnh</string>
     <string name="video_header">Video</string>

@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">АВТО FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">НЕМАЄ</string>
-    <string name="effect_night">НІЧ</string>
     <string name="effect_face_retouch">РЕТУШ ОБЛИЧЧЯ</string>
     <string name="effect_auto">АВТО</string>
     <string name="grid_off">СІТКА ВИМК.</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">СІТКА φ</string>
     <string name="mic_off">ЗВУК ВИМК.</string>
     <string name="mic_on">ЗВУК УВІМК.</string>
-    <string name="settings">НАЛАШТУВАННЯ</string>
     <string name="app_permissions_toast">Дозволи не надані користувачем.</string>
     <string name="camcorder_unsupported_toast">Жодна камера не підтримує запис відео.</string>
     <string name="qr_copy_description">Копіювати в буфер обміну</string>
@@ -59,13 +57,10 @@
     <string name="qr_text">Текст</string>
     <string name="qr_upi_title">Оберіть застосунок для оплати</string>
     <string name="qr_upi_content_description">Відкрити це UPI посилання у відповідному застосунку, якщо підтримується</string>
-    <string name="qr_uri_title">Відкрити URL</string>
-    <string name="qr_uri_content_description">Відкрити це URL відповідним застосунком, якщо підтримується</string>
     <string name="qr_vin_title">Шукати за VIN</string>
     <string name="qr_vin_content_description">Шукати цей транспортний ідентифікаційний номер (VIN)</string>
     <string name="qr_wifi_title">Під\'єднатися до цієї мережі Wi-Fi</string>
     <string name="qr_wifi_content_description">Додати цю мережу Wi-Fi у список відомих мереж і під\'єднати пристрій до неї</string>
-    <string name="title_activity_settings">Налаштування</string>
     <string name="general_header">Загальні</string>
     <string name="photos_header">Світлини</string>
     <string name="video_header">Відео</string>

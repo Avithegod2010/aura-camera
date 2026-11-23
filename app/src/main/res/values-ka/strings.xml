@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">ᲙᲐᲓᲠ/ᲬᲛ ᲗᲕᲘᲗ.</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> კადრ/წმ</string>
     <string name="effect_none">ᲐᲠᲪᲔᲠᲗᲘ</string>
-    <string name="effect_night">ᲦᲐᲛᲘᲡ</string>
     <string name="effect_face_retouch">ᲡᲐᲮᲘᲡ ᲨᲔᲡᲬᲝᲠᲔᲑᲐ</string>
     <string name="effect_auto">ᲗᲕᲘᲗᲨᲔᲠᲩᲔᲕᲐ</string>
     <string name="grid_off">ᲑᲐᲓᲔ ᲒᲐᲛᲝᲠᲗ.</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">ᲑᲐᲓᲔ φ</string>
     <string name="mic_off">ᲛᲘᲙᲠ. ᲒᲐᲛᲝᲠᲗ.</string>
     <string name="mic_on">ᲛᲘᲙᲠ. ᲩᲐᲠᲗ.</string>
-    <string name="settings">ᲞᲐᲠᲐᲛᲔᲢᲠ.</string>
     <string name="app_permissions_toast">ნებადართული არაა მომხმარებლისგან.</string>
     <string name="camcorder_unsupported_toast">ვიდეოჩამწერი კამერა არ მოიძებნა.</string>
     <string name="qr_copy_description">ასლის აღება</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">ტექსტი</string>
     <string name="qr_upi_title">გადახდის პროგრამის არჩევა</string>
     <string name="qr_upi_content_description">გახსენით ეს UPI-ბმული შესაბამის პროგრამაში, თუ მხარდაჭერილია</string>
-    <string name="qr_uri_title">ბმულის გახსნა</string>
-    <string name="qr_uri_content_description">ბმულის გახსნა შესაბამისი აპით, თუ ხელმისაწვდომია</string>
     <string name="qr_vin_title">მოინახოს VIN</string>
     <string name="qr_vin_content_description">მოინახოს მანქანის საცნობი კოდი (VIN)</string>
     <string name="qr_wifi_title">ამ WiFi-ქსელში ჩართვა</string>
     <string name="qr_wifi_content_description">ამ WiFi-ქსელის ნაცნობ ქსელებში დამატება და მოწყობილობის მასთან მიერთება</string>
-    <string name="title_activity_settings">პარამეტრები</string>
     <string name="general_header">ძირითადი</string>
     <string name="photos_header">ფოტო</string>
     <string name="video_header">ვიდეო</string>

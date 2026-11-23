@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">АВТОМАТИЧНА СКОРОСТ НА ЗАСНЕМАНЕ</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> Кадъра в секунда</string>
     <string name="effect_none">БЕЗ</string>
-    <string name="effect_night">ПРЕЗ НОЩТА</string>
     <string name="effect_face_retouch">РЕТУШ НА ЛИЦЕТО</string>
     <string name="effect_auto">АВТОМАТИЧНО</string>
     <string name="grid_off">Решетка изключена</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">Решетка φ</string>
     <string name="mic_off">Микрофон изключен</string>
     <string name="mic_on">Микрофон включен</string>
-    <string name="settings">НАСТРОЙКИ</string>
     <string name="app_permissions_toast">Няма позволение от потребителя.</string>
     <string name="camcorder_unsupported_toast">Камерата не поддържа видеозапис</string>
     <string name="qr_copy_description">Копиране в клипборда</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Текст</string>
     <string name="qr_upi_title">Избери приложение за плащане</string>
     <string name="qr_upi_content_description">Отвори UPI линк, ако е налично приложение</string>
-    <string name="qr_uri_title">Отвори URL</string>
-    <string name="qr_uri_content_description">Отвори URL, ако е налично приложение</string>
     <string name="qr_vin_title">Потърси VIN</string>
     <string name="qr_vin_content_description">Потърси номера на превозното средство (VIN)</string>
     <string name="qr_wifi_title">Свързване към тази Wi-Fi мрежа</string>
     <string name="qr_wifi_content_description">Добави Wi-Fi мрежа към списъка с мрежи и свържи устройството</string>
-    <string name="title_activity_settings">Настройки</string>
     <string name="general_header">Общи</string>
     <string name="photos_header">Снимки</string>
     <string name="video_header">Видео</string>

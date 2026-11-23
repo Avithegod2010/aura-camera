@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">SAMODEJNO SL./S</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> SL./S</string>
     <string name="effect_none">BREZ</string>
-    <string name="effect_night">PONOČI</string>
     <string name="effect_face_retouch">RETUŠIRANJE OBRAZA</string>
     <string name="effect_auto">SAMODEJNO</string>
     <string name="grid_off">MREŽA IZKLOPLJENA</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">MREŽA φ</string>
     <string name="mic_off">MIKROFON IZKLOPLJEN</string>
     <string name="mic_on">MIKROFON VKLOPLJEN</string>
-    <string name="settings">NAST.</string>
     <string name="app_permissions_toast">Dovoljenje ni odobreno od uporabnika</string>
     <string name="camcorder_unsupported_toast">Noben fotoaparat ne podpira snemanja videoposnetkov.</string>
     <string name="qr_copy_description">Kopiraj v odložišče</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Besedilo</string>
     <string name="qr_upi_title">Izberite aplikacijo za plačilo</string>
     <string name="qr_upi_content_description">Odpri to UPI povezavo s primerno aplikacijo, če je podprto</string>
-    <string name="qr_uri_title">Odpri URL</string>
-    <string name="qr_uri_content_description">Odprite ta URL s primerno aplikacijo, če je podprto</string>
     <string name="qr_vin_title">Išči VIN</string>
     <string name="qr_vin_content_description">Iščite identifikacijsko številko vozila (VIN)</string>
     <string name="qr_wifi_title">Vzpostavite povezavo s tem omrežjem Wi-Fi</string>
     <string name="qr_wifi_content_description">Dodajte to omrežje Wi-Fi na seznam znanih omrežij in nanj povežite napravo</string>
-    <string name="title_activity_settings">Nastavitve</string>
     <string name="general_header">Splošno</string>
     <string name="photos_header">Fotografije</string>
     <string name="video_header">Videoposnetek</string>

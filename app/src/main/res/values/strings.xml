@@ -89,9 +89,7 @@
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
 
     <string name="effect_none">None</string>
-    <string name="effect_bokeh" translatable="false">Bokeh</string>
     <string name="effect_hdr" translatable="false">HDR</string>
-    <string name="effect_night">Night</string>
     <string name="effect_face_retouch">Face retouch</string>
     <string name="effect_auto">Auto</string>
 
@@ -103,7 +101,6 @@
     <string name="mic_off">Off</string>
     <string name="mic_on">On</string>
 
-    <string name="settings">SETTINGS</string>
 
     <!-- Toast messages -->
     <string name="app_permissions_toast">Permissions not granted by the user.</string>
@@ -140,15 +137,12 @@
     <string name="qr_text">Text</string>
     <string name="qr_upi_title">Choose app to pay</string>
     <string name="qr_upi_content_description">Open this UPI link with the appropriate app if supported</string>
-    <string name="qr_uri_title">Open URL</string>
-    <string name="qr_uri_content_description">Open this URL with the appropriate app if supported</string>
     <string name="qr_vin_title">Lookup VIN</string>
     <string name="qr_vin_content_description">Lookup this Vehicle Identification Number (VIN)</string>
     <string name="qr_wifi_title">Connect to this Wi-Fi network</string>
     <string name="qr_wifi_content_description">Add this Wi-Fi network to the list of known networks and connect the device to it</string>
 
     <!-- Settings title -->
-    <string name="title_activity_settings">Settings</string>
     <string name="camera_settings_title">Camera settings</string>
 
     <!-- Preference Titles -->

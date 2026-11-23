@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">SJÁLFVIRK RPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> RPS</string>
     <string name="effect_none">EKKERT</string>
-    <string name="effect_night">NÓTT</string>
     <string name="effect_auto">SJÁLFVIRKT</string>
     <string name="grid_off">REITIR AF</string>
     <string name="grid_on_3">REITIR 3x3</string>
@@ -29,7 +28,6 @@
     <string name="grid_on_goldenratio">REITIR φ</string>
     <string name="mic_off">HLJÓÐN. AF</string>
     <string name="mic_on">HLJÓÐN. Á</string>
-    <string name="settings">STILLINGAR</string>
     <string name="app_permissions_toast">Heimildir ekki veittar af notandanum.</string>
     <string name="camcorder_unsupported_toast">Engin myndavél styður upptöku myndskeiða.</string>
     <string name="qr_copy_description">Afrita á klippispjald</string>
@@ -56,13 +54,10 @@
     <string name="qr_tel_title">Hringja í símanúmer</string>
     <string name="qr_tel_content_description">Hringja í símanúmerið</string>
     <string name="qr_text">Texti</string>
-    <string name="qr_uri_title">Opna slóð</string>
-    <string name="qr_uri_content_description">Opna þessa slóð með viðeigandi forriti ef slíkt er í boði</string>
     <string name="qr_vin_title">Fletta upp VIN</string>
     <string name="qr_vin_content_description">Fletta upp auðkennisnúmeri þessa farartækis (Vehicle Identification Number - VIN)</string>
     <string name="qr_wifi_title">Tengjast við þetta Wi-Fi netkerfi</string>
     <string name="qr_wifi_content_description">Bæta þessu Wi-Fi netkerfi á listann yfir þekkt netkerfi og tengja tækið við það</string>
-    <string name="title_activity_settings">Stillingar</string>
     <string name="general_header">Almennt</string>
     <string name="photos_header">Ljósmyndir</string>
     <string name="video_header">Myndskeið</string>

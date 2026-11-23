@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTO-FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">INGEN</string>
-    <string name="effect_night">NATT</string>
     <string name="effect_face_retouch">ANDLETSRETTING</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">RUTENETT AV</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">RUTENETT φ</string>
     <string name="mic_off">MIKROFON AV</string>
     <string name="mic_on">MIKROFON PÅ</string>
-    <string name="settings">INNSTILLINGAR</string>
     <string name="app_permissions_toast">Brukaren har ikkje gjeve løyve.</string>
     <string name="camcorder_unsupported_toast">Fann ingen kamera som støttar videoopptak.</string>
     <string name="qr_copy_description">Kopier til utklippstavla</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Tekst</string>
     <string name="qr_upi_title">Vel app for å betala</string>
     <string name="qr_upi_content_description">Opna denne UPI-lenkja med ein app som støttar det</string>
-    <string name="qr_uri_title">Opna nettadresse</string>
-    <string name="qr_uri_content_description">Opna denne nettadressa med ein app som støttar det</string>
     <string name="qr_vin_title">Slå opp understellsnummer (VIN)</string>
     <string name="qr_vin_content_description">Slå opp dette understellsnummeret (VIN)</string>
     <string name="qr_wifi_title">Kopla til dette Wi-Fi-nettverket</string>
     <string name="qr_wifi_content_description">Legg dette Wi-Fi-nettverket til i lista over kjende nettverk og kopla til</string>
-    <string name="title_activity_settings">Innstillingar</string>
     <string name="general_header">Generelt</string>
     <string name="photos_header">Bilete</string>
     <string name="video_header">Video</string>

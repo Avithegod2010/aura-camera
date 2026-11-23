@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">IPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> IPS</string>
     <string name="effect_none">AUCUN</string>
-    <string name="effect_night">NUIT</string>
     <string name="effect_face_retouch">RETOUCHE DU VISAGE</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">GRILLE DÉSACTIVÉE</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">GRILLE φ</string>
     <string name="mic_off">MICRO DÉSACTIVÉ</string>
     <string name="mic_on">MICRO ACTIVÉ</string>
-    <string name="settings">PARAMÈTRES</string>
     <string name="app_permissions_toast">Autorisations non accordées par l\'utilisateur.</string>
     <string name="camcorder_unsupported_toast">Aucune caméra ne prend en charge l\'enregistrement vidéo.</string>
     <string name="qr_copy_description">Copier dans le presse-papiers</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Texte</string>
     <string name="qr_upi_title">Choisir une application pour payer</string>
     <string name="qr_upi_content_description">Ouvrir ce lien UPI avec l\'application appropriée si pris en charge</string>
-    <string name="qr_uri_title">Ouvrir le lien</string>
-    <string name="qr_uri_content_description">Ouvrir ce lien avec l\'application appropriée si pris en charge</string>
     <string name="qr_vin_title">Recherche VIN</string>
     <string name="qr_vin_content_description">Rechercher ce numéro d\'identification de véhicule (VIN)</string>
     <string name="qr_wifi_title">Se connecter à ce réseau Wi-Fi</string>
     <string name="qr_wifi_content_description">Ajouter ce réseau Wi-Fi à la liste des réseaux connus et y connecter l\'appareil</string>
-    <string name="title_activity_settings">Paramètres</string>
     <string name="general_header">Général</string>
     <string name="photos_header">Photos</string>
     <string name="video_header">Vidéo</string>

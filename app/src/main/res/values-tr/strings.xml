@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">Otomatik FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">YOK</string>
-    <string name="effect_night">GECE</string>
     <string name="effect_face_retouch">YÜZ RÖTUŞU</string>
     <string name="effect_auto">OTOMATİK</string>
     <string name="grid_off">ÇRÇV KPL</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">ÇRÇV φ</string>
     <string name="mic_off">MİK KPL</string>
     <string name="mic_on">MİK AÇK</string>
-    <string name="settings">AYARLAR</string>
     <string name="app_permissions_toast">Kullanıcı izinleri vermedi.</string>
     <string name="camcorder_unsupported_toast">Video kaydını destekleyen kamera yok.</string>
     <string name="qr_copy_description">Panoya kopyala</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Metin</string>
     <string name="qr_upi_title">Ödeme yapmak için uygulama seçin</string>
     <string name="qr_upi_content_description">Ödeme bağlantısını varsa destekleyen bir uygulama kullanarak aç</string>
-    <string name="qr_uri_title">İnternet adresi aç</string>
-    <string name="qr_uri_content_description">İnternet adresini varsa destekleyen bir uygulama kullanarak aç</string>
     <string name="qr_vin_title">Taşıt kartı ara</string>
     <string name="qr_vin_content_description">Bu kaşıt kartını araştır</string>
     <string name="qr_wifi_title">Bu Wi-Fi ağına bağlan</string>
     <string name="qr_wifi_content_description">Bu Wi-Fi ağını bilinen ağlara kaydet ve cihazı buna bağla</string>
-    <string name="title_activity_settings">Ayarlar</string>
     <string name="general_header">Genel</string>
     <string name="photos_header">Fotoğraflar</string>
     <string name="video_header">Video</string>

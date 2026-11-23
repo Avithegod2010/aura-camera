@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">АВТО FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">НЕТ</string>
-    <string name="effect_night">НОЧНАЯ СЪЕМКА</string>
     <string name="effect_face_retouch">РЕТУШЬ ЛИЦА</string>
     <string name="effect_auto">АВТО</string>
     <string name="grid_off">СЕТКА ВЫКЛ</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">СЕТКА φ</string>
     <string name="mic_off">МИКРОФОН ВЫКЛ</string>
     <string name="mic_on">МИКРОФОН ВКЛ</string>
-    <string name="settings">НАСТРОЙКИ</string>
     <string name="app_permissions_toast">Пользователь не предоставил разрешения.</string>
     <string name="camcorder_unsupported_toast">Ни одна камера не поддерживает видеозапись.</string>
     <string name="qr_copy_description">Скопировать в буфер обмена</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Текст</string>
     <string name="qr_upi_title">Выберите приложение для оплаты</string>
     <string name="qr_upi_content_description">Открыть этот URL в соответствующем приложении, если поддерживается</string>
-    <string name="qr_uri_title">Открыть URL</string>
-    <string name="qr_uri_content_description">Открыть этот URL-адрес в соответствующем приложении, если поддерживается</string>
     <string name="qr_vin_title">Поиск VIN</string>
     <string name="qr_vin_content_description">Поиск идентификационного номера автомобиля (VIN)</string>
     <string name="qr_wifi_title">Подключиться к этой сети Wi-Fi</string>
     <string name="qr_wifi_content_description">Добавить эту сеть Wi-Fi в список известных сетей и подключить к ней устройство</string>
-    <string name="title_activity_settings">Настройки</string>
     <string name="general_header">Общие</string>
     <string name="photos_header">Фото</string>
     <string name="video_header">Видео</string>

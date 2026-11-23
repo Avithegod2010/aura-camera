@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">FPS AUTO</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">NICIUNUL</string>
-    <string name="effect_night">NOAPTE</string>
     <string name="effect_face_retouch">RETUȘARE FACIALĂ</string>
     <string name="effect_auto">AUTO</string>
     <string name="grid_off">GRILĂ DEZACTIVATĂ</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">GRILĂ φ</string>
     <string name="mic_off">MICROFON DEZACTIVAT</string>
     <string name="mic_on">MICROFON ACTIVAT</string>
-    <string name="settings">SETĂRI</string>
     <string name="app_permissions_toast">Permisiuni care nu sunt acordate de utilizator.</string>
     <string name="camcorder_unsupported_toast">Nicio cameră nu suportă înregistrarea video.</string>
     <string name="qr_copy_description">Copiați în clipboard</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Text</string>
     <string name="qr_upi_title">Alegeți aplicația pentru plată</string>
     <string name="qr_upi_content_description">Deschide acest link UPI cu aplicația corespunzătoare dacă este suportată</string>
-    <string name="qr_uri_title">Deschide URL</string>
-    <string name="qr_uri_content_description">Deschide această adresă URL cu aplicația corespunzătoare dacă este acceptată</string>
     <string name="qr_vin_title">Caută VIN</string>
     <string name="qr_vin_content_description">Caută acest număr de identificare al vehiculului (VIN)</string>
     <string name="qr_wifi_title">Conectați-vă la această rețea Wi-Fi</string>
     <string name="qr_wifi_content_description">Adăugați această rețea Wi-Fi la lista de rețele cunoscute și conectați dispozitivul la ea</string>
-    <string name="title_activity_settings">Setări</string>
     <string name="general_header">General</string>
     <string name="photos_header">Fotografii</string>
     <string name="video_header">Video</string>

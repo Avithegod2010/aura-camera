@@ -16,9 +16,7 @@
     <string name="video_framerate_auto">FPS OTOMATIS</string>
     <string name="video_framerate_value"><xliff:g contoh="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">TIDAK ADA</string>
-    <string name="effect_night">MALAM</string>
     <string name="effect_auto">OTOMATIS</string>
-    <string name="settings">PENGATURAN</string>
     <string name="camcorder_unsupported_toast">Tidak ada dukungan kamera untuk perekaman video</string>
     <string name="qr_copy_description">Salin ke papan klip</string>
     <string name="qr_icon_description">Ikon</string>
@@ -36,9 +34,7 @@
     <string name="qr_sms_content_description">Kirim SMS baru untuk penerima tertentu</string>
     <string name="qr_text">Teks</string>
     <string name="qr_upi_title">Pilih aplikasi untuk pembayaran</string>
-    <string name="qr_uri_title">Buka URL</string>
     <string name="qr_wifi_title">Sambungkan ke jaringan Wi-Fi ini</string>
-    <string name="title_activity_settings">Pengaturan</string>
     <string name="general_header">Umum</string>
     <string name="video_header">Video</string>
     <string name="advanced_header">Lanjutan</string>

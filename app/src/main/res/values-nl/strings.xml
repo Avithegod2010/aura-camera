@@ -21,7 +21,6 @@
     <string name="video_framerate_auto">AUTOMATISCH FPS</string>
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">GEEN</string>
-    <string name="effect_night">NACHT</string>
     <string name="effect_face_retouch">GEZICHT RETOUCH</string>
     <string name="effect_auto">AUTOMATISCH</string>
     <string name="grid_off">RASTER UIT</string>
@@ -30,7 +29,6 @@
     <string name="grid_on_goldenratio">ROOSTER φ</string>
     <string name="mic_off">MIC UIT</string>
     <string name="mic_on">MIC AAN</string>
-    <string name="settings">INSTELLINGEN</string>
     <string name="app_permissions_toast">Machtigingen niet toegekend door de gebruiker.</string>
     <string name="camcorder_unsupported_toast">Geen camera ondersteunt video-opname.</string>
     <string name="qr_copy_description">Kopieer naar klembord</string>
@@ -60,13 +58,10 @@
     <string name="qr_text">Tekst</string>
     <string name="qr_upi_title">Kies app om te betalen</string>
     <string name="qr_upi_content_description">Open deze UPI link naar de juiste app indien ondersteund</string>
-    <string name="qr_uri_title">Open URL</string>
-    <string name="qr_uri_content_description">Open deze URL met de juiste app indien ondersteund</string>
     <string name="qr_vin_title">Zoek VIN</string>
     <string name="qr_vin_content_description">Zoek dit voertuigidentificatienummer (VIN) op</string>
     <string name="qr_wifi_title">Verbinding maken met dit wifi-netwerk</string>
     <string name="qr_wifi_content_description">Voeg dit wifi-netwerk toe aan de lijst met bekende netwerken en verbind het apparaat ermee</string>
-    <string name="title_activity_settings">Instellingen</string>
     <string name="general_header">Algemeen</string>
     <string name="photos_header">Foto\'s</string>
     <string name="video_header">Video</string>
