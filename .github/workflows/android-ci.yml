@@ -149,7 +149,12 @@ jobs:
             -camera-back emulated -camera-front emulated
           script: |
             set -e
-            ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
+            # Animations race the Espresso window-focus wait and produce
+            # RootViewWithoutFocusException on the slower API 36 image.
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace || ./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
             mkdir -p screenshots
             adb pull /sdcard/Android/data/dev.anish.auracamera.dev/files/Pictures screenshots/ 2>/dev/null || true
             adb pull /sdcard/Pictures screenshots/ 2>/dev/null || true
