@@ -1,10 +1,10 @@
 # Aura Camera
 
-A Pixel-inspired Android camera built on top of **LineageOS Aperture**.
+An Android camera with a Pixel-inspired viewfinder and manual Pro controls, built on **LineageOS Aperture** and CameraX.
 
-Aura Camera keeps Aperture's mature CameraX capture stack and adds a Pixel-style
-interface, a consistent haptic vocabulary, and a path toward Pixel-like image
-processing on Samsung Exynos hardware.
+**[Build a debug APK](#build)** · [v0.9.0 release and unsigned APK](https://github.com/Avithegod2010/aura-camera/releases/tag/v0.9.0)
+
+The release APK is unsigned and cannot be installed as downloaded. The still-capture fix is in the code but has not yet been retested on hardware; see [Status](#status) before relying on it.
 
 ## Status
 
