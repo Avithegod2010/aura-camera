@@ -182,8 +182,16 @@ Package names:
 - Debug: `dev.anish.auracamera.dev`
 - Release: `dev.anish.auracamera`
 
-The debug build grants no permissions automatically; grant camera, microphone
-and location when prompted.
+The debug build grants no permissions automatically. Grant camera and, if you
+want audio in videos, microphone when prompted.
+
+**Location privacy:** If you want to keep GPS out of new captures, deny or revoke
+Aura Camera’s Location permission in Android Settings. On the current code, the
+in-app Save Location switch alone does not reliably prevent location metadata in
+new media. Revoking permission does not remove metadata from existing captures.
+
+The [v0.9.0 release](https://github.com/Avithegod2010/aura-camera/releases/tag/v0.9.0)
+provides an unsigned APK artifact, not a directly installable update.
 
 Release builds are unsigned unless a keystore is configured. Copy
 `keystore.properties.example` to `keystore.properties`, or set
